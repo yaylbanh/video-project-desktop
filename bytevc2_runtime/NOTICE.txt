@@ -1,0 +1,27 @@
+ByteVC2 conversion helper, Windows x86_64
+
+This directory contains unmodified librempeg.exe from jackotom/hongguo-drama
+v7.2, application source commit 26a926f03f5038257e14b932b4762aab2f537ee9.
+https://github.com/jackotom/hongguo-drama/releases/tag/v7.2
+
+Librempeg: https://github.com/librempeg/librempeg
+Commit cb1f8f3eef84999e61b27e2d44664858179bc240
+x264: https://code.videolan.org/videolan/x264.git
+Commit b35605ace3ddf7c1a5d67a2eb553f034aef41d55
+
+This separate executable is AGPL version 3 or later, per its distributor.
+Retain LIBREMPEG-COPYING.AGPLv3, LIBREMPEG-COPYING.GPLv3, LIBREMPEG-LICENSE.md,
+LIBREMPEG-X264-LICENSE.txt, original LIBREMPEG-NOTICE.txt, Windows toolchain
+licenses and the exact corresponding-source archive included alongside it.
+The source archive contains pinned upstream librempeg/x264 source archives,
+the full build script, patch and NVIDIA codec-header build inputs.
+
+NVENC uses MIT-licensed FFmpeg nv-codec-headers 12.1.14.0 at commit
+1889e62e2d35ff7aa9baca2bceb14f053785e6f1. Retain NV-CODEC-HEADERS-LICENSE.txt.
+https://github.com/FFmpeg/nv-codec-headers
+No NVIDIA driver/runtime is bundled; the installed system driver is used.
+
+Only the helper and notices were extracted; no upstream GUI was installed or
+executed. The helper is network-disabled and runs only on local input. Its
+binary and source were not modified. Official release artifacts were verified
+before extraction/execution; provenance and SHA256 values are in the manifest.

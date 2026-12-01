@@ -1,0 +1,9 @@
+# Versions used by the verified SDK playback candidate; portable CPython is 3.12.10.
+# Install into build/sdk-deps when preparing a fresh build environment.
+unicorn==2.1.4
+pycryptodome==4.6.0
+requests==2.33.1
+certifi==2026.2.25
+urllib3==2.6.3
+charset-normalizer==3.4.7
+idna==3.11

@@ -1,0 +1,36 @@
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+.claude/
+.venv/
+venv/
+
+# User libraries, downloaded media, backups and application build outputs
+/data/
+/backups/
+/build/
+/dist/
+/release/
+/p_[0-9]*.json
+
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Rebuildable third-party runtimes (see SOURCE_SETUP.md)
+/hongguo_runtime/node.exe
+/hongguo_runtime/sdk_helper/
+node_modules/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+*.log

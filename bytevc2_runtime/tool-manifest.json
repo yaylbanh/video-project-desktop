@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "executable": "librempeg.exe",
+  "sha256": "efe73dd0b3fcf32005d2d48b9f22f89deadd7ef1461c4c5535f4254f11686ef2",
+  "size": 7835136,
+  "source_url": "https://github.com/jackotom/hongguo-drama/releases/download/v7.2/hongguo-downloader-7.2-win-x64.exe",
+  "release_url": "https://github.com/jackotom/hongguo-drama/releases/tag/v7.2",
+  "release_tag": "v7.2",
+  "release_commit": "26a926f03f5038257e14b932b4762aab2f537ee9",
+  "container_sha256": "3261f301688a7550184ba4faaec7b29222b1f5ae115aa491c69418ddca2995dc",
+  "portable_executable_sha256": "3261f301688a7550184ba4faaec7b29222b1f5ae115aa491c69418ddca2995dc",
+  "member_path": "$PLUGINSDIR/app-64.7z/resources/bin/librempeg.exe",
+  "librempeg_commit": "cb1f8f3eef84999e61b27e2d44664858179bc240",
+  "x264_commit": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55",
+  "license": "AGPL-3.0-or-later",
+  "corresponding_source": "librempeg-cb1f8f3-x264-b35605a-win-x64-corresponding-source.tar.gz",
+  "corresponding_source_url": "https://github.com/jackotom/hongguo-drama/releases/download/v7.2/librempeg-cb1f8f3-x264-b35605a-win-x64-corresponding-source.tar.gz",
+  "corresponding_source_sha256": "dc348745552f73e6413c78c496fbecef0f99d0d992c5cc372a1a801686e04730",
+  "architecture": "x86_64",
+  "required_system_dlls": [
+    "bcrypt.dll",
+    "KERNEL32.dll",
+    "msvcrt.dll",
+    "SHELL32.dll"
+  ],
+  "capabilities": {
+    "decoders": [
+      "bvc2",
+      "vvc",
+      "aac"
+    ],
+    "encoders": [
+      "libx264",
+      "aac",
+      "h264_nvenc"
+    ],
+    "network_disabled": true,
+    "protocols": [
+      "file",
+      "pipe"
+    ],
+    "mov_decryption_key": true
+  },
+  "verified_at": "2026-11-14T11:25:49.687937+00:00",
+  "nv_codec_headers_commit": "1889e62e2d35ff7aa9baca2bceb14f053785e6f1",
+  "nv_codec_headers_source_sha256": "e30d4791fd386de8b5c9f88dec781e546ec148b8808440dd421da5f26c2700ae"
+}

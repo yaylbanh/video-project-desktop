@@ -1,0 +1,3561 @@
+[
+  {
+    "file": "app-source.js",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/app-source.js",
+    "sha256": "6ccb19593788de536e5bf1c49353af0bf761fc23078a78cee13902f2e8fb58ff",
+    "bytes": 55978,
+    "upstream_sha256": "965bb9e584f4e999c5193d6ea99a9090e77b60b0e92d9c9cbcc9f9bda738d7cd",
+    "upstream_bytes": 53626,
+    "local_modification": "2026-11-13: current GET first; only HTTP200 EMPTY without Retry-After permits one documented POST with the same accepted session and shared 12s deadline after cancellable 1s wait. No identity rotation; parser, quality, encryption, destination and frozen551 signer unchanged. Highest-resolution auto selection (2026-11-13): resolution descending before codec preference within the best tier; known dimensions determine auto quality and are returned for all supported codecs. Unknown-dimension hints and strict/fallback checks remain unchanged. Explicit 1080p batches (2026-11-13): allowLowerQuality cannot relax the exact known-dimension requirement; advertised fallback uses the same strict check. 2026-11-13: prefer1080 selects confirmed1080 first, otherwise highest confirmed native tier in the same model; actual dimension labels, no upscale; explicit1080p remains strict. 2026-11-16: replace legacy POST fallback with source-pinned Android v5 mobile player route after pure empty200 only; same identity, gap,12s budget and existing media parser. 2026-11-20: expose shared exact-model resolution for installed native SDK adapter; existing quality, encryption, fallback identity and destination validation unchanged.",
+    "playback_signature_source": "https://raw.githubusercontent.com/jackotom/hongguo-drama/b364419c2b81da3a7e28fd637011aaff9b8acf2c/src/native/app-source.js",
+    "playback_signature_source_sha256": "6e4fb9af0bdbcf7e0cfa2b658f1b408c6878e82f1f720c2524535c569fe714d5",
+    "empty_response_recovery_source": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/app-source.js",
+    "empty_response_recovery_source_sha256": "d344acd7f32af1e9dc86c6ac4b81cc108474717eb5334aa3dd1d9b5c529bc5e0",
+    "playback_v5_source": "https://raw.githubusercontent.com/N3urda/hongguoTV/52f8045e0f65d3bfde4b035352ca7b32b8154f02/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/MobilePlayback.kt"
+  },
+  {
+    "file": "playback-signature.js",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/b364419c2b81da3a7e28fd637011aaff9b8acf2c/src/native/playback-signature.js",
+    "sha256": "93e45f6f0b6fb3c9b596ad3a79aad55796cc74245aa8d25d241f9cfa78a8de25",
+    "bytes": 8286
+  },
+  {
+    "file": "playback-device.js",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/playback-device.js",
+    "sha256": "181e712f23851e3d5eed03968c6d08f344e4e007067b42fc32b2a1466050570e",
+    "bytes": 8525,
+    "upstream_sha256": "b0ae907a79c4a9fb1cb3053f1ba38430ad15b4b5d8809222f55444c4edffa9c4",
+    "upstream_bytes": 8293,
+    "local_modification": "2026-11-11: preserve device_id/install_id integer lexemes before JSON parsing; strict validation, request profile and existing failure guard unchanged."
+  },
+  {
+    "file": "request-signal.js",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/request-signal.js",
+    "sha256": "4f6464980c4f06d3ea0b8ebbe7c74aa2d743a0ddc6417cc31d83adccaecce4cc",
+    "bytes": 1974
+  },
+  {
+    "file": "download-quality.js",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/download-quality.js",
+    "sha256": "3a82d289e320072d5b994b40ec62bf5f3970bd4abb8c1c0316ac26fa56bb7f90",
+    "bytes": 975,
+    "upstream_sha256": "37629dec6697d291289c8bfe0763fdca21b572c6d77bea3ff511efdedb99d011",
+    "upstream_bytes": 668,
+    "local_modification": "2026-11-13: explicit 1080p requires known short-edge dimensions exactly equal to 1080; higher, lower and unknown dimensions are rejected. Legacy auto and 720p behavior retained. 2026-11-13: prefer1080 selects confirmed1080 first, otherwise highest confirmed native tier in the same model; actual dimension labels, no upscale; explicit1080p remains strict."
+  },
+  {
+    "file": "sm3.js",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/sm3.js",
+    "sha256": "a672a2df84f66e535f1508634e9622e370e4ae77faac55820ab2d2c60505a491",
+    "bytes": 1812
+  },
+  {
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/LICENSE",
+    "sha256": "7d7b024c71840a94fd8b9b752565c92f8eee3fed15dc0f8f68b6a1f60dad8882",
+    "bytes": 35155
+  },
+  {
+    "file": "NOTICE",
+    "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/NOTICE",
+    "sha256": "ca80ab60ddd0687b86bfcbdb3ed2c809d5d29d5eb79e66eb2e2cbf997078df0a",
+    "bytes": 24291,
+    "upstream_sha256": "36743af99eef6cea83ac6793fbaf2ce8f9eb5094eb3aa8a7e8ad570bec57f923",
+    "upstream_bytes": 12027
+  },
+  {
+    "file": "playback-signature-v5.js",
+    "url": "https://raw.githubusercontent.com/N3urda/hongguoTV/52f8045e0f65d3bfde4b035352ca7b32b8154f02/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/Signer.kt",
+    "upstream_commit": "52f8045e0f65d3bfde4b035352ca7b32b8154f02",
+    "upstream_sha256": "30c835706c0e254b9678dd83fe8119bbe19f0e536ab455e2eabdd09d1bf433b1",
+    "local_modification": "JavaScript port retaining pinned Android v5 exact-query/gzip signing and exact-episode selection; no credentials, no independent retries.",
+    "sha256": "d5009b059c7bd3e2effbe4b3af7ff9ce3dcc536e1ed0769154bb8c149d5f0453",
+    "bytes": 16792
+  },
+  {
+    "file": "mobile-playback-v5.js",
+    "url": "https://raw.githubusercontent.com/N3urda/hongguoTV/52f8045e0f65d3bfde4b035352ca7b32b8154f02/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/MobilePlayback.kt",
+    "upstream_commit": "52f8045e0f65d3bfde4b035352ca7b32b8154f02",
+    "upstream_sha256": "b8bed4f5f621bbba0210374b0caff912c8c45958857101b534b75e727563860f",
+    "local_modification": "JavaScript port retaining pinned Android v5 exact-query/gzip signing and exact-episode selection; no credentials, no independent retries.",
+    "sha256": "27252bba8c08b8026f2bd4b8cf95228a6f4ed01ec8b7bbde6a8aaf818acc42e4",
+    "bytes": 6611
+  },
+  {
+    "file": "hgm-playback.cjs",
+    "url": "local:installed-hg-runtime-adapter",
+    "local_modification": "2026-11-20: local adapter for unchanged HG 2.2.8 installed SDK; own anonymous 8704 session, exact episode selection and existing media validation. No HG binaries or account data bundled.",
+    "sha256": "56babb92b6e7c0f1620e947fd8e479d0e47c80664a98485f9a0a5da9bfd4007a",
+    "bytes": 7944
+  },
+  {
+    "file": "hgm-native-worker.cjs",
+    "url": "local:installed-hg-runtime-adapter",
+    "local_modification": "2026-11-20: local adapter for unchanged HG 2.2.8 installed SDK; own anonymous 8704 session, exact episode selection and existing media validation. No HG binaries or account data bundled.",
+    "sha256": "591ab49b6bb32f9c921a9145d142c97c9ed8b944e784843fb3b8b23b59b0af05",
+    "bytes": 6818
+  },
+  {
+    "file": "hgm-profile.js",
+    "url": "local:installed-hg-runtime-adapter",
+    "local_modification": "2026-11-20: local adapter for unchanged HG 2.2.8 installed SDK; own anonymous 8704 session, exact episode selection and existing media validation. No HG binaries or account data bundled.",
+    "sha256": "1e39e18633dc33670ac47cf2636330fabd7941d8c28e0a16b4d67ac05f93acdd",
+    "bytes": 8296
+  },
+  {
+    "file": "sdk-playback.cjs",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a1682cbe3dd1c32810b3fe1dfcd9e820db5c1040cc1e60e4e98fb8f9636801a9",
+    "bytes": 12101
+  },
+  {
+    "file": "sdk_assets/libmetasec_ml.so",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c6831ab265a0cb76dacfa3b7041e9ea0f706490106a74e12f39058671cc14fe3",
+    "bytes": 4501136
+  },
+  {
+    "file": "sdk_assets/sdk-app-config.encoded",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "584a01183f1e6783326bff49d4f1319f33fcce678afb93ca0dc8b60a56b65855",
+    "bytes": 304
+  },
+  {
+    "file": "sdk_helper/_asyncio.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d",
+    "bytes": 74096
+  },
+  {
+    "file": "sdk_helper/_bz2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc",
+    "bytes": 86896
+  },
+  {
+    "file": "sdk_helper/_ctypes.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81",
+    "bytes": 127480
+  },
+  {
+    "file": "sdk_helper/_decimal.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d",
+    "bytes": 262000
+  },
+  {
+    "file": "sdk_helper/_elementtree.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca",
+    "bytes": 135160
+  },
+  {
+    "file": "sdk_helper/_hashlib.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba",
+    "bytes": 68976
+  },
+  {
+    "file": "sdk_helper/_lzma.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf",
+    "bytes": 161136
+  },
+  {
+    "file": "sdk_helper/_msi.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b49332bae154ebdd8c3d5e7ddfdde336d9c47f91ba028dc67bafb2420b3dbb5c",
+    "bytes": 46584
+  },
+  {
+    "file": "sdk_helper/_multiprocessing.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a",
+    "bytes": 37368
+  },
+  {
+    "file": "sdk_helper/_overlapped.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c",
+    "bytes": 57336
+  },
+  {
+    "file": "sdk_helper/_queue.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035",
+    "bytes": 33784
+  },
+  {
+    "file": "sdk_helper/_socket.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d",
+    "bytes": 85496
+  },
+  {
+    "file": "sdk_helper/_sqlite3.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc",
+    "bytes": 126184
+  },
+  {
+    "file": "sdk_helper/_ssl.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040",
+    "bytes": 179432
+  },
+  {
+    "file": "sdk_helper/_uuid.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "acce4f281d7ffb2dec0997527faf25b1df62ad7bd3032c568ddcf65c90edc867",
+    "bytes": 27128
+  },
+  {
+    "file": "sdk_helper/_wmi.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2",
+    "bytes": 40304
+  },
+  {
+    "file": "sdk_helper/_zoneinfo.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "76f1439cda82ab6976df6ba505c4079444703f6d44d8b0259ce59c0ff4279fb4",
+    "bytes": 49656
+  },
+  {
+    "file": "sdk_helper/libcrypto-3.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7",
+    "bytes": 5231472
+  },
+  {
+    "file": "sdk_helper/libffi-8.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+    "bytes": 39696
+  },
+  {
+    "file": "sdk_helper/libssl-3.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe",
+    "bytes": 794992
+  },
+  {
+    "file": "sdk_helper/LICENSE.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+    "bytes": 36874
+  },
+  {
+    "file": "sdk_helper/PROVENANCE.json",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "eacfc4bfcdde18a05e922cfc44612b25edf170b7d074b5a168fb71ab85e2afa2",
+    "bytes": 576
+  },
+  {
+    "file": "sdk_helper/pyexpat.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a",
+    "bytes": 205304
+  },
+  {
+    "file": "sdk_helper/python.cat",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5d85439736ae088d9680b391e2bca55ca7e9cc5b41a12ebe8e2f554506c7e72e",
+    "bytes": 574231
+  },
+  {
+    "file": "sdk_helper/python.exe",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "bytes": 104952
+  },
+  {
+    "file": "sdk_helper/python3.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c",
+    "bytes": 70376
+  },
+  {
+    "file": "sdk_helper/python312._pth",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b4acb85f1d0eb628b2952142d8c6194dc4e6fbdcfbedc89421c01133bbf7464e",
+    "bytes": 33
+  },
+  {
+    "file": "sdk_helper/python312.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+    "bytes": 6945272
+  },
+  {
+    "file": "sdk_helper/python312.zip",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fb131c0ef7e35cc5250a74c8cd18744bf4115fb8163710711f3758d7df3d1f88",
+    "bytes": 3835482
+  },
+  {
+    "file": "sdk_helper/pythonw.exe",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d72294fb338bc2fc8896d25a7395a4db466425427e1559e77185d5135a830681",
+    "bytes": 104304
+  },
+  {
+    "file": "sdk_helper/sdk_assets/libmetasec_ml.so",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c6831ab265a0cb76dacfa3b7041e9ea0f706490106a74e12f39058671cc14fe3",
+    "bytes": 4501136
+  },
+  {
+    "file": "sdk_helper/sdk_assets/sdk-app-config.encoded",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "584a01183f1e6783326bff49d4f1319f33fcce678afb93ca0dc8b60a56b65855",
+    "bytes": 304
+  },
+  {
+    "file": "sdk_helper/sdk_playback_helper.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c5e25005461601c2aafdb1d38824be7818d3b7a2cebcc7615332618788efa3d5",
+    "bytes": 13772
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/resolve_cli.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4f11d7719a05d8503a96a442a8d4589d555784400c151bf835f1df256b123832",
+    "bytes": 20480
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/medusa_wire_tables.json",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7d2479a9375b642a6d0b0e1d18548e0505f1c142f637513533a182d69b87955b",
+    "bytes": 4652
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_account_device.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8ca77538b951ba5e98c8a7c1e2702c687e37e882db26c57c344fac96d12ae414",
+    "bytes": 17605
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_account_medusa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1ec6376d9ebd040b1dc449ff6102a29a505311404ac3c66d2f6a4a7a32fc4f3e",
+    "bytes": 4777
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_account_medusa_cipher.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5672ebc36fbec810531c611cf1c58a5fe7577c4cdf64b02e65819a717d3121d1",
+    "bytes": 4700
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_account_medusa_digest.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "293cdc0916f2b319e748f5c4f50c18218179179126fcd2e7f85385180ee067c0",
+    "bytes": 2673
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_playback_digest_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3c63f7ca53cda35bd0c0bb5fe5cce9961634b8995bd23928b1cde9f76f6419b9",
+    "bytes": 1260
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_playback_medusa_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3017b4e64cdbfbbb40581d631d01fb8c3bc89def1d835c01448b08dac479533f",
+    "bytes": 5332
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_playback_request_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e64de301de9300d4fa8d8f1aeb782b79d86d82404b54e04cf1d7d98a8fe4d7b9",
+    "bytes": 3830
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_playback_signing_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "95992dc65ab2097f4bb1e4a7d5c78628ab0467ce196fb9b9fc194c147574d2e5",
+    "bytes": 1684
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_assets_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6fd105d835db0c3e44f638813ba6ae685f02da38c11a33c7bb67a4ea9f4c4acb",
+    "bytes": 7416
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_bootstrap_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cded521c105279b746fd4aa3f0dc26d1ef3beb814f4e122becb646937f01d2a3",
+    "bytes": 11413
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_core_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e798e77ee7d249b03a6e55e50538d0bd5eebd569f507c8c0bf8f5178b6ca41b7",
+    "bytes": 14156
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_exchange_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d80a5d15b33a92a08eb97c112c19b5342384275badd922833231fa8335ff54e3",
+    "bytes": 7826
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_materials_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5931a18bacc3891f22aa2a9d2f20e88a1b4477eca550c03ac54c4ccff64abfdc",
+    "bytes": 5352
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_recovery_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "49116671e82a4c710961db6270d8b9fa2c3a445403a73d32258418892dc9bef8",
+    "bytes": 5962
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/phone_sdk_session_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d122b70268ae1a8e06c190ee95f5b0c6ffdeb4347bbff92180ac9c35ec276694",
+    "bytes": 19220
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/vendor/pkcs7_padding.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2853bfc13e7c6f767970ce17a952cdd068a568a3d01cc5f2a8e13826b8e90aeb",
+    "bytes": 940
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/vendor/TTEncrypt.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2ac65ca1384fa94cade7246deeb066378724b7b2bc26cb76d22bbad024180f5b",
+    "bytes": 78512
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/vendor/XGorgon.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2236de459d49db6e5fe3fbba57f0498f3085d26836e0645d08f4ab0eb754dd97",
+    "bytes": 4421
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/phone_account/vendor/XLadon.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6c9ce9e82962d7f1ae27707758945afbf021a856fbbc5a07a857a1fcc398068b",
+    "bytes": 3593
+  },
+  {
+    "file": "sdk_helper/sdk_vendor/vendor/SOURCE.md",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dccd1a8514df83aa2047f0e91dbf0878d91fbdba73da26bffc1c2b0feb02f137",
+    "bytes": 1008
+  },
+  {
+    "file": "sdk_helper/select.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a",
+    "bytes": 33136
+  },
+  {
+    "file": "sdk_helper/site-packages/81d243bd2c585b0f4821__mypyc.cp312-win_amd64.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "52056f4b964f1bc0419064a374a32e56ef85ccb161166971d26f46a7490bd238",
+    "bytes": 219136
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "73d79a62e7efd6948b97443c40d70c88c2cb1f85aab8373174fc8a8e6238a296",
+    "bytes": 94
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi/__main__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c410688fdd394d45812d118034e71fee88ba7beddd30fe1c1281bd3b232cd758",
+    "bytes": 243
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi/cacert.pem",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fc9165a12403263e7ebfbdad7be7a3eac0fa5d325d3c70465f28d3690072ca28",
+    "bytes": 272441
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi/core.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5c55f2727746e697f7edac9e17c377d8752e0da7ecca191531b3b80403d61dad",
+    "bytes": 3394
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi/py.typed",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi-2026.2.25.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi-2026.2.25.dist-info/licenses/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+    "bytes": 989
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi-2026.2.25.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e0d32e197760fe1062440de968a55761c0e61375571015b14ef08bdb1943c8f5",
+    "bytes": 2474
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi-2026.2.25.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9ab92d5922168d29ac2b505b76d6e7bf4e784f4db2f74db6220dedc3e570893c",
+    "bytes": 1023
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi-2026.2.25.dist-info/top_level.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "28cbb8bd409fb232eb90f6d235d81d7a44bea552730402453bffe723c345ebe5",
+    "bytes": 8
+  },
+  {
+    "file": "sdk_helper/site-packages/certifi-2026.2.25.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6027f0606398322e49870d9f538c8d83012bc9b6f6217e4f13004a57865b741a",
+    "bytes": 91
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d0d4fc3078bb48aab78ee32a61f39dae4ce38ac2b42fbde59de3471f8a9a500b",
+    "bytes": 1638
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/__main__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dac8ff052e87d2c536e42d5b32acfd0d5c1aea438af657214846d253efe2bbb3",
+    "bytes": 115
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/api.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "987930c5d4c8cce58b343b000d0d08a5e7635bc318d153566a7d4c31ec5e9df7",
+    "bytes": 39832
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/cd.cp312-win_amd64.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "aec205186ce86077a5f8fb469e924cd5f7e183daed53f9de9362e77f3bf3637f",
+    "bytes": 10752
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/cd.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a313d1ccda86a86326e95e0eb3b948da340afcf7bcbe0cc4396b481f81566214",
+    "bytes": 15628
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/cli/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "77d314c7ed55fea0f7c7d8a0232e094f8a02e42534ca3ba593b4326567911618",
+    "bytes": 144
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/cli/__main__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f137ce27ba44dff512325aaecb38354e712f49676c863dd59b272c9ac7741090",
+    "bytes": 12302
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/constant.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "080f782cb932765eb6e6b9d256222ffde8143a9cd9c75980014982bb740de664",
+    "bytes": 46481
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/legacy.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "302cfa7dc563fa1fd51bd94c82731489b112bb888042ace713a1db31d95e4083",
+    "bytes": 2740
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/md.cp312-win_amd64.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "68430911cc4fc8538328528c15b18119b59fba6def2d84ab221d223e6677ba66",
+    "bytes": 10752
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/md.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fd2bfecce6530fae1bcfb2ec31cb3918438174976f62b78e8958ed52211c56e5",
+    "bytes": 31377
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/models.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c33912da9f925c599f39c1a1b395edfde91ed4ec31b61046097c12900306dbf7",
+    "bytes": 13190
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/py.typed",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/utils.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "373301baf22de48679fec62a6e8a89b3b2f55ffb96870cf945f3d60586833d7d",
+    "bytes": 12704
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer/version.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "477f155d5db90a065d14734eb39169b8bdbdb55694df4d9261406f5a958254dc",
+    "bytes": 123
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/entry_points.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0034932ab91767786174e5458ba0dc5041d0452d317f10c813fa44cf8c0b2170",
+    "bytes": 65
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/licenses/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+    "bytes": 1092
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d2596460949144948a802232d3d952c5ed2c24657548159f46f3528ca5f9fabb",
+    "bytes": 41739
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3a3ef4ad67393c67321a55cd17ee0aefce25d2d52dce911b5a0134d717c2b7a5",
+    "bytes": 2874
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/top_level.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "73fbd96e2b6a79c4f619f2b7cddc524cb0a7f02fbaa469c7418e68ff9637d8cd",
+    "bytes": 47
+  },
+  {
+    "file": "sdk_helper/site-packages/charset_normalizer-3.4.7.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ad1e507ec59c665de6adae409920fb15dd1dcd0c59de51c2a43a3bd0891f0cae",
+    "bytes": 101
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "27b9a04616ecafce45be5b76b38ae2ab18555ee8a2eb7ebd2f4410dab85135f3",
+    "bytes": 2269
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "404bea261c5d17d7c15fff13723086aa08488bc805386e15017aa870cefe228e",
+    "bytes": 4775
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_ARC4.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a4c4881e469622089f703a39c48c7591fa4f581f8d90ad14595cdd542000f092",
+    "bytes": 10752
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_chacha20.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6c1963ea6f884fc3de55f0c23737521a009f3f34eaa47fccb27027b6011f969f",
+    "bytes": 16384
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_chacha20_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f13c5bf146f439b8d94a2f4232cd37f7f93d520defaf0e5bf9db9a762f9255f6",
+    "bytes": 16896
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_EKSBlowfish.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e773ea27d62765d2d584bb87f7830988fc1d5f84552ab4443d368d3110a03964",
+    "bytes": 4771
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_cbc.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fd58083b636453b3af82d8dae7049b1fa1241ffd4e98bbd62f397fe96c73de7f",
+    "bytes": 10689
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_ccm.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1eb78a21cefeeaa50b5d38b5d6f32a3fffad7b9773c71b177077fd01aefdfbcd",
+    "bytes": 26274
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_cfb.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b5c91d68f405cb5830256e8588d4c654eccaf6881ca3f4d9e99991cf6b0a0a4c",
+    "bytes": 11941
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_ctr.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7cd8a50747fda14701d236de8c714d3547d2d896dc4a7bfdf67cc32c2a75f902",
+    "bytes": 20727
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_eax.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7962b1e8ebea8d441efd1606f1bf43eda0031973c08735dc4c31ea0853a73c97",
+    "bytes": 15243
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_ecb.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "82150dd4656b1553e53d00ac2ad0e936a3fec6589a5f43cc19e7ec167ef19ca3",
+    "bytes": 9343
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_gcm.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d6d1a1efeee6509bfe989eddf8c02abed891a62350ede475d4938f84e75d6d3c",
+    "bytes": 27442
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_gcm_siv.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bbab19fe04df30c5f671c97fc709be5010b840eec77788dca53335382171eba1",
+    "bytes": 17015
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_kw.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "abf41f44a9f2e8cedbdf11e097a38282534774d15ee424c03d79ba0191b939b0",
+    "bytes": 4582
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_kwp.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1cb11de9e71ecd138d01bb82547c66125b29a87d260e973eef22059a81b69c63",
+    "bytes": 4086
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_ocb.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "12d71918dc1a90d992c9f77d17dbb720d828736f716791e082a92b0600b6e1a2",
+    "bytes": 22508
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_ofb.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c77db952ec6f7c3cf5f908d6b7c11d1594d4dd0c086c3cce787be88c9a89ae98",
+    "bytes": 11399
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_openpgp.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8ed91c835a0ca1b82a95a8c530155ed49da5bd4df786eab0211136a37e657c8c",
+    "bytes": 6211
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_siv.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "be786fa82ee241d9633daa4d807fc65191f3c442bfda24f96b6e9bc911d0c72a",
+    "bytes": 13765
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_mode_xts.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "086046f943a07fd504988c31725b1b430ec964e55686fd4c39502866e177c154",
+    "bytes": 10091
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_pkcs1_decode.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c593ab2e12b378437060c87c8c2d53dc1611785e3203e6a0ea44dcc904f5b926",
+    "bytes": 14848
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_pkcs1_oaep_decode.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "50a08a5f244804ff147af3c13857e9bdde94531eb220c29a40a8e1f94dc5ffb2",
+    "bytes": 2825
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_aegis.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7b4588379b4c337079f0919ee1d4bde21e57dec3fa15a89b0ba7fa20332a7658",
+    "bytes": 38400
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_aegis_aesni.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "da804ceab256b80476c95dbcc55e5bcce2bfc3bd0bd3d43013165c8e33c4c73c",
+    "bytes": 23040
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_aes.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6c12bd904a58f5868988c4a00a656bfed9cd3b00207122d2349b803b7794f747",
+    "bytes": 30208
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_aesni.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4a63c9ef57e146c2ffa51ccf861aaf5cdae21052cef34c4da4a4676c5d44c9ea",
+    "bytes": 15872
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_arc2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2f7ef8269d7ee5a6bee2dad09338fbf4c05e9400052db3b4e67ba4f7b820c694",
+    "bytes": 16384
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_blowfish.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9cc0084425d9028a3252fdc5280443ca75128f09d00f9689c27c830e010fcd86",
+    "bytes": 17920
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_cast.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d8b9a6409b08de2eaf574ea5dfc1da24f11bcd4ea1eba1aedbd67b4061eced5e",
+    "bytes": 20992
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_cbc.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dc01649cd72e6343e3d2125305b50afddb67ec837834ac92012a7767fb3ae2dd",
+    "bytes": 11264
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_cfb.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b7580bbc68aa9aee02a2660f14ee525a92da94747c8c24721ed56e5048290736",
+    "bytes": 11264
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_ctr.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b410cc87780b0563102ec4772afa2fef483805cb2d6f88852569f35f362c7941",
+    "bytes": 14336
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_des.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bf74c5c406d57e117e4a8c046fa84bc3fc4fe23ce60fe67f084fc81e90932ef0",
+    "bytes": 12800
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_des3.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9ac750dea9a547012c1597a4ff6ec0476778b7fec0cf5ebc4a97ed88a492fc19",
+    "bytes": 13312
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_ecb.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1d18db903727f50ada46d6ea289b4bdb972d3c22a2a1d50b6afbca954af10807",
+    "bytes": 10240
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_eksblowfish.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "efa6311c13112ef8e1e2e3a3f47e1054c78933acaeea6ce9c941fc328354164a",
+    "bytes": 24576
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_ocb.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "32294e9e18dd5ad3b636796bb79f4c628efc5d101376b8265da285594b39b763",
+    "bytes": 16896
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_ofb.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7a1a0ce2d79ddf95aec250009ee3672959f9eab60692669891f0f8dd416104c3",
+    "bytes": 10752
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_raw_xts.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "874094d077a10b7a497d80677ac316df4ef2f99a48756995244f60ea70bbdc14",
+    "bytes": 11776
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_Salsa20.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d7c06b76191c9e23e562d85f796a66f2224fd0104aa0623ef3b6b05f1ed88d1b",
+    "bytes": 13824
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_Salsa20_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6a5fd032438315faba3a7f56f3d34f4738e533084e6405f0b570eec46ca1e75c",
+    "bytes": 13824
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/_state_machine.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e28f4cea479ecf611ed8d569793127c96dfef7d623b4d0abec6a4cc70bb22d54",
+    "bytes": 623
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/AEGIS.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "80cd8da8a92c74db67dde1e240f1ae8c905a3df0a085ef4f6ff9baab4cc251a6",
+    "bytes": 16378
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/AES.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8df6db9e0c3f14da4181ae0fdb48bb8a6410182333a50ce3862d206ed7873c62",
+    "bytes": 14953
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/ARC2.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9b026ec03424bbdf30940e7150e95b28eaab859b8268ecdae1585dbf4842baa1",
+    "bytes": 8322
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/ARC4.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4e12ec416d4d87d22fbca6b7920f9083411086ef28809f6cff9815fe12a3af54",
+    "bytes": 5324
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/Blowfish.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cf37b640d3a33fb44710293fcee1802d59a6f0d2d297c92b9d10c8e18afbb434",
+    "bytes": 7376
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/CAST.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "80c033b136729e8d9051f9e69e2258dd1c25aeeacc9fd631682bd611b766e6f5",
+    "bytes": 7390
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/ChaCha20.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "93f0bab37076af6e9a812dd23084ec1498242eb0a09b3e0e81f35f9aa2a76a9f",
+    "bytes": 14413
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/ChaCha20_Poly1305.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f72c4377d75759e149b5bce25044111b6815514ae9f3f8fd8a6b95a656c574b7",
+    "bytes": 11247
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/DES.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "27b7a17159e5337eb288d6079b8c5afcb93bd05dc5ae97b9960be876078fe7b7",
+    "bytes": 7217
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/DES3.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "92230ff9e0b805d86b3dda3f28bcd75849265de28c1477efc898610ae1e75594",
+    "bytes": 8196
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/oaep.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "42c499a4c4026dfccffcd53af1b837f5cbc67d8876af65ac02560a8eaa473db3",
+    "bytes": 8647
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/PKCS1_OAEP.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9528e23cc76cbaf834da4def7b5e47e540ebf6954e762368c87b4637714a3a20",
+    "bytes": 3942
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/PKCS1_v1_5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2e741ed235fb4ff259f5beb06936cdc59a668ceaf45e9fa4178e11d80f1c2836",
+    "bytes": 11486
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Cipher/Salsa20.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a39025ceffcc309fde191d1ecf66e17e9920c949bd139aa39f27955f105555df",
+    "bytes": 9823
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "744edaa64943f7f368d4721b181d398fd56890b211f1c6fbc120fad05228efc7",
+    "bytes": 5735
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_BLAKE2b.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "822b028952ec9ddcba0ac80bf51295e9a950793deb7c50cda98643ca7566f95c",
+    "bytes": 12800
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_BLAKE2s.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4e9056a906d049507c3f044beebb69eec3db306cc3063ac5ece33b76815be1f8",
+    "bytes": 12288
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_ghash_clmul.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b234b07d4eea02d5639470d2ec761b0368b5a8caca4a83380c7ee512da3bbf1c",
+    "bytes": 15360
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_ghash_portable.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "467f4145174e65b05304ce9cb5ae234359b690f63b879d9e807575f6435956f1",
+    "bytes": 16384
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_k12.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8c12f1b0e724bde76ebea74e101d93fd5a07a4725792377ae1ca2e9d98b678b8",
+    "bytes": 17920
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_k12_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ce8c04b0c93a87b1abefa2f3896c3de69085f85da7dacc3128f4bb89c3f58e0e",
+    "bytes": 24064
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_keccak.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b110e0ee77997d1f76ae4bf32ae847cfb0195af5ccc63cf5643098a2360a8e9e",
+    "bytes": 16384
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_keccak_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "eb6c695218266a998de133835222efcc80d00649849251c79883eea2d5053d21",
+    "bytes": 16384
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_MD2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0c7f4e865c797d9d80d12dd495fa53c7efa4bc8957a2a8f3f7eee0a3c2d5c36c",
+    "bytes": 12800
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_MD4.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "02a71b4b74f5b22f33378c870e781ce3f140a0c7b5d6bba6bdae69d5ae5097e6",
+    "bytes": 12288
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_MD5.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b9d0994a16fb8b3e99996ebc402d8741ffcf3d14280499783e710b981c855257",
+    "bytes": 14336
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_poly1305.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ed75f7933c21a23ba4d90d4d4313f181639136828809b4a0933b961b70b9ebc1",
+    "bytes": 12288
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_RIPEMD160.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ca253191eb56e17320ce06f31adb3e84b4b4061059700ab14f6b4bb64b28eb2e",
+    "bytes": 17920
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA1.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1a70e8e6f15fca02cacb91664946a1b7c57e72ca7825ce388799b3be057dad4c",
+    "bytes": 16384
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA224.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bde444ee105f8056c3faf4a35f16f05a35bf78fe03187390b800d99b584c4e60",
+    "bytes": 24064
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA224_shani.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a1abaddfde2dcfbbb06d87cc74ad41ae4941cb3e7e135b45ffec9a05ef02b850",
+    "bytes": 15872
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA256.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "976b99e84e72ebf3dc13ab9af9d23fda3cebc42ea95420f5b71a9884d3f9d64e",
+    "bytes": 24064
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA256_shani.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "adfa158c8a1facfbb91663fe63d10ee750d1a7de3c453d63d9f65f3c3eefc911",
+    "bytes": 15872
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA384.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "03638fbdff9b2c453b64f67ae0836eee3c0c29ae8345fc3e270d1ce22dd5fece",
+    "bytes": 28160
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/_SHA512.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "411240300b6b5ffd3928996a97741f2e85006e068dd9bbc25aa1cf0cf1a94c62",
+    "bytes": 29184
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/BLAKE2b.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7f72096d524f553b3bf3e5f160be124ecad566f8615eee288536e51d294de455",
+    "bytes": 8481
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/BLAKE2s.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fee20441d4fe0d73e3dca89907f6387f9622c228d39e8d793aa247034fb6669b",
+    "bytes": 8487
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/CMAC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ddd8bc9556b9ebc3bc6c9746edad4818ef2e2d93729bb2c99cfd9264e03dfa8b",
+    "bytes": 10762
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/cSHAKE128.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e1dc12d6bdd181caaf282829d75a41bd51a7bf03c5eaab1a9d5d12459e21cb66",
+    "bytes": 6567
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/cSHAKE256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3d26d3ee7d450d979a4109f1b547be4726b63e12ecf39c78d07e7a8c3db69ffb",
+    "bytes": 2378
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/HMAC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "00268dddfd75f00de3cb83bb26ee7d08388b13711e89aa4b52b76d9e6e9f957b",
+    "bytes": 9048
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/KangarooTwelve.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a9b1bf70e50713cbc26732ffd87a9aa1895475130bb7f9531747fa84bcf58d4f",
+    "bytes": 13611
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/keccak.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "779e59431062cf70995f04667259725d3f7e29ed1477cbab310cea50a67cc303",
+    "bytes": 8465
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/KMAC128.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cd26718b76de70f400b181da5cc8a4e2387d9d2dfb382782e016ad8322ef7ff2",
+    "bytes": 5346
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/KMAC256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "52c0772c1ed1453b4e344c960deb0e6f0a45cad5c8509f6e9b6171891c00a6f5",
+    "bytes": 1507
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/MD2.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "872065937342424686c4ef8597be1177f1c39909c891d45b5d53bf4d1f2c8a96",
+    "bytes": 4645
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/MD4.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a4b4beb22de2e9b34a71d880d77696673766cecc59b63f1179091bd145481069",
+    "bytes": 4720
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/MD5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "43e5d67c3274947b77f633d51264eb3c9548d956d7460b17544999ec43fe3271",
+    "bytes": 7709
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/Poly1305.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cb3575c7eb2d36219c92127a645a693bf451103a50e7ea61e78bcb513962caf6",
+    "bytes": 7658
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/RIPEMD.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a9f4ac7efa6236e72a0e0203a9fb6f6000ae63f183d5f035ec0570a55569f696",
+    "bytes": 1200
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/RIPEMD160.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "63dd17d0980d07242cf845b839d92d7573d4b2fa143d765af9244820be6ffbb4",
+    "bytes": 4907
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "51dfc7704b1785f21ef7d2f77e58b2444b0a2899f5d034d8873beb5eef4f99ed",
+    "bytes": 1147
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA1.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3c1ea08df84bea636d857a650272dcb594d41c762603ddeae204c274687d4515",
+    "bytes": 7785
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA224.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "850da356efe953cdd874bfa1136b5f94223bf1bf03c1e6ae6d87e055f80de1d5",
+    "bytes": 8420
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "66175f1a763e5642345d4c6aaef3d67e146e27e3623f153dac16af4c69ab2a08",
+    "bytes": 8929
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA384.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "903cf5f07bd157bc7c653f471b622b1ce6c4c176a7c9022f344d6dae7aa220fa",
+    "bytes": 8197
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA3_224.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3f762f885f128107b6d73f0083c2c199da02a26d7a5765f6b208cda84996fbfb",
+    "bytes": 6478
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA3_256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c45180bdc1c782deaba3ecd59b3f5f742cf83507d7e68635b64a08cd610b9e21",
+    "bytes": 6478
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA3_384.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "46975c644fd1517c244d63e6851c4adbe8e68b2cde119e29840198cb22ee8913",
+    "bytes": 6478
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA3_512.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "992b6db8058613ae96d75cdec2dac34f7acf04056dc54a4b70b50e65ef8efcc3",
+    "bytes": 6478
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHA512.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9d4555a73f6d2b39fa172bdfefeaeb3243fa16d6bc4c38998dd798dc03466e48",
+    "bytes": 9510
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHAKE128.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "39b7cf11e047463d9d202b6ac846b9cf894b19b8254db1f4187433b12c6dc9a2",
+    "bytes": 3934
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/SHAKE256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "292848658cb5282a6db200de3591e7443ce5bf93cbce391307362e21d1e8f1b3",
+    "bytes": 3936
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/TupleHash128.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d084229f68da5355abba12f11767df2fab100a97346f4fc788e8a005b4bf5523",
+    "bytes": 3967
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/TupleHash256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b543618cf30f8cfadea6e4869a3ba3f1633f5d25e63c563810868a2e6c0f67f0",
+    "bytes": 1485
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/TurboSHAKE128.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "537361137e08917b1af8a04743044d727ad6c170838d5df7b6593f12c036890f",
+    "bytes": 3928
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Hash/TurboSHAKE256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c543be99cea5a9a3161167cfe1bfcd6072792c197095d788d9faf5f98a9de810",
+    "bytes": 873
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/IO/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c8504c57c6f9c47f4164b7edb72e5756accafe60234f22f3d1d55a32472af4cb",
+    "bytes": 135
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/IO/_PBES.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "210901eef54bee895bb19c96c8fb3a3229357fbad560eae2d285a38cdfdbb262",
+    "bytes": 27464
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/IO/PEM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c98dc66aa8f534d74864163f448410b1083a41c05ee8e1aec96d842e003ab857",
+    "bytes": 9030
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/IO/PKCS8.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bcee860e28ec4253996af841dbfa0e71c504bcbad952e55781e9fbfa02133bec",
+    "bytes": 14844
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/_IntegerBase.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "04ceff71498496f6120139581f5b3d4e0135f1df01f753eacbdd0945bb39bc63",
+    "bytes": 17267
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/_IntegerNat.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "049f4e6aba250bc63837fd1c635dabf5cbaf8c23ef6ac16571c4a08d1223ccd2",
+    "bytes": 25620
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/_IntegerNative.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "84d7d0eb4b9dd27c3bb432ccb1f7ad6ec56c4c6b935b56dc3c670b146b4ec0a9",
+    "bytes": 10910
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/_nat.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7d4a4f52e6e55c185009998cc57c6b90dcbce0754d9304cbdd0f526a7137c556",
+    "bytes": 42496
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/_nat_bmi2_adx.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a04839cd1bc3a32f700bf2bb6b3c57665184ad9555858d9527722466e01b250a",
+    "bytes": 57856
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/Numbers.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cf4fa563cae79f3ac8e743f56ac0283815371c480923282714f7b12772c0a4a0",
+    "bytes": 1433
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Math/Primality.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7628923aa4d5de9b792833e952deaed2244d8ebc8cb79d8d530542ceb52714b6",
+    "bytes": 9172
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Protocol/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ab386ec979f0e5091c297b5de0c41e71b64393b85d7e4c53b188d7239879d4a8",
+    "bytes": 1585
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Protocol/_scrypt.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "40f72faf27344775d8e398230ca77d8e4d0f9e5e9d63aa56976449169b8024df",
+    "bytes": 13312
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Protocol/DH.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "80b48cd5e7f277b88ebb9904409793610fcfda3c2c62d9340e84ab10fe3db7ef",
+    "bytes": 5883
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Protocol/HPKE.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "da4e5cff8ca34bf3157a2185f31e1112f3e08247ab1e92a9d0fe9de3098aa8c4",
+    "bytes": 20641
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Protocol/KDF.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "26b86d8c26336532912df8e772cb6ee8f2fa58a8dc3c0b0fa87c8455a47b9038",
+    "bytes": 33405
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Protocol/SecretSharing.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5cc2fb2377b8fe777a3fb76c9049c254bd644d77746e39de36152db982c8b1c2",
+    "bytes": 8396
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d8f99c9b8ea52828ff0afa16fe2cc485a6a8981088d9343ca62aa117d7d598dc",
+    "bytes": 3093
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_curve.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bac2768586df89c86ffb27db53ea044a3e5efffa247fce2c96c3b70d2732b77a",
+    "bytes": 1839
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_curve25519.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "18cc6a6d76bc98edb28eae4c392f99743c544379d7d990c8e1f04533284ca1a9",
+    "bytes": 23040
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_ec_lib.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e349d8bbebefc10f885d7756d80023f78cbfb5b10ebf9cb20e3fe8b2a2c11360",
+    "bytes": 1446
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_ec_nat.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9ea1e6f861c494fa9eff3321383f9f249b3e0d3f98d5ceda2feb29a6b2acb234",
+    "bytes": 150528
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_ec_nat_bmi2_adx.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8c9eb456b006fc2605be0a7b9c95a00463cd04e65db6df6c2844f8923453c3e7",
+    "bytes": 135680
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_ed25519.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "25892ce487513305d5f10c99135e42abd3535f945cc23827c6054672f02424d7",
+    "bytes": 79360
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_edwards.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9d133b3ac7f25d51e88d85aeedf132a59de859d69b2e2ee25e6e15ccc137b7c5",
+    "bytes": 5428
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_fips205.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a7dcf5cda6a61e697c4bb0a7d7e044a196d91c3ccf97606683fd8783b55f95be",
+    "bytes": 35593
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_mldsa.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1bc07c7d9e457ddcfa408b2b6bdd7ce1c6dcc4dcda12c942f0f1482fc4a60fa9",
+    "bytes": 143360
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_mldsa_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8628248647a8512b734833d282cad956182a37e5da76dc7f8ed4d44d34624973",
+    "bytes": 226816
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_mlkem.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "570bafc610f28f28bc7504e3c7c20e4128755d49801f8711670e2d0592aefb15",
+    "bytes": 185344
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_mlkem_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f2b7d430114f368045fd02fcc4fe56fd84bb8504c4f1b6d652279752cddf7e7a",
+    "bytes": 235520
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_montgomery.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0a3ebab01df71c784a776eb57e29413cae28cea30c534f64f8f6ad9e1cb63973",
+    "bytes": 4806
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_nist_ecc.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b3273c57fe219dbabc48e0325f3c0fb50e64f0173d8f7430b320fd78781ffe21",
+    "bytes": 7234
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_openssh.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a152a08ea2130122a8bc36f1b99848d9423618ea241392e0d6087966aa0378e5",
+    "bytes": 5205
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_point.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "11d1606e8505c8bd244c81030235331165cbe546325eb83b4515aabd1eb1e1f1",
+    "bytes": 20207
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_slhdsa.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4ab7b488e4a1976cecedbd4756253460a928de80e783e1331c01e7df47d61983",
+    "bytes": 48640
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_slhdsa_avx2_bmi2.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "41aed5a5cb6ac806cd969c63a3c38a5e2bfe68421ed01f643e3271fb431a8387",
+    "bytes": 61952
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/_slhdsa_shani.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f63e209efa1cf8fc904b6102ea44b339911a8b003e2d614c212f79f653737fe3",
+    "bytes": 51200
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/DSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a9e60a5bc4a95f025156d38761b43d37ec10636b24cb786b8abbf62d322f513e",
+    "bytes": 27074
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/ECC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e995475dcb2f47ab10fe82d4c468fbd96cc3558961bc56be1698984bd724a01f",
+    "bytes": 55214
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/ElGamal.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ac7f86125e4273b4143ec9885eedbb1aea1ff4a657337888c4601569b4847d35",
+    "bytes": 9589
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/Hybrid.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "808b73df3260b2569e3a35b7c99c1af098aabcc30de1b5f0b2bdc06170e95654",
+    "bytes": 10741
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/MLDSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e1f47bc99070a7f450bc41409dea4a1151c576ab28f82970f2deb11dee5ae353",
+    "bytes": 31893
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/MLKEM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9c27f32ac7d024567391f69f81b43053fe7fc89399d186f264e9e5f16d12616b",
+    "bytes": 31931
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/RSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "32eaa51ab5ca0aa17765b5f2c6cb5e501d224c29616b0e0e087179a5f5247be0",
+    "bytes": 39968
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/PublicKey/SLHDSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2a384127e06c3e8ce3a091673b3b1b0e6900b82eedc1a7b96451fe5536c25241",
+    "bytes": 33544
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/py.typed",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Random/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "28f3d1bda93153c01b49e06d292f681e538d729954582b88d628800a960eeaba",
+    "bytes": 1916
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Random/random.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b6aaf4f473613f7d0aeeef32ec98bd5f555b817a04b9a9d60211a1cc9be2d083",
+    "bytes": 5605
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5dba6e5ed7e0091bfd6b7e1b240c55e33c8900674d0775b46519e1d2ed362fd4",
+    "bytes": 3230
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/__main__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fcbec62e15e4c1076330a2dc90098b0e95a15ef3027b89b8cc4e605a15452469",
+    "bytes": 1335
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1e7408e801429c8c0bd89c2d9e6a8b8c0251c62d5725932d05115a9f2a697035",
+    "bytes": 1149
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/common.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cc63e39e8524fada6bfba6a34c5a78e668f4bd9e3f6bd03d2f287a977bc921f0",
+    "bytes": 10062
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_AEGIS.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "064f929a9b159a8566836c0530bbcaf1b6fd311e526390754c385789e1a86ec6",
+    "bytes": 25576
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_AES.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f394d04fadce37f3fde9b8b199b313ba62b416bc4ef5764379b94cdbf18571b8",
+    "bytes": 72869
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_ARC2.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "33d6775448cec286832c83e90aad5ffdd78514c885ae701aac2bc11c9259adfb",
+    "bytes": 6261
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_ARC4.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e7a184cab8d8812e80afd133bfc449fe9b08db34068717e8d8bf2b4c61d72076",
+    "bytes": 26675
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_Blowfish.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8273516b414214742498064e3c63da9723134ddaf4b7024f891f856eb6aefc18",
+    "bytes": 7459
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_CAST.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "05a3c2370c0192149d2336273d16431bdc497c80eebe0d21b580117bbd81f73b",
+    "bytes": 3022
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_CBC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "49d211eae2e0099254ce98fa2476ccb8424a18e1ce911e652568bdbfbc1e9b6a",
+    "bytes": 17970
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_CCM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8d93c99ece359023155257b6b3b1817f4d9701cf0b9ddc5bc644e2d30816507c",
+    "bytes": 36883
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_CFB.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "af4af0e26c3780f8eb245f2d84b07477cf9bda56c8d2394e5657c138457b018a",
+    "bytes": 13371
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_ChaCha20.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0f11df2cbbcba23ac6370064ff10cba017c8ece35b9ea9b3015158e856463b2d",
+    "bytes": 27132
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_ChaCha20_Poly1305.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0f8489f16503544e4d5f06d585f8e49520fdad66f74bfce3f81fc6ae94b29f3d",
+    "bytes": 29625
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_CTR.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "eeccfe360e6c4a605dc85f2153ed54dfdc1e949552d3c75d46060ffcddcbe29a",
+    "bytes": 31609
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_DES.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "646de1d20ee22b7b01c70df5ff291d807c331b30aab57b2ff32bbec4ad1ad8ec",
+    "bytes": 14862
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_DES3.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "20d3f15e8a51bb66e165ecbb74e6f9f285de61f4a5b14c30bfa5c2f96480f394",
+    "bytes": 5920
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_EAX.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5ab9a75c6696a718d384edaa3910c69d42d3c9d6c35d968942d14ec7b7b1fd61",
+    "bytes": 26364
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_GCM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "35375955d8e2ba8062dfc1bd5d82eaf1eaed0b68994b0cd22c9839af6d9e9d6a",
+    "bytes": 40876
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_GCM_SIV.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "88ab1095c6006e29fd3a040803e903c4822f6e4f5d5acbc28fd79dbe99b95585",
+    "bytes": 35218
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_KW.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9a62aafd9241554a37e869a19b0b59204dfff1bff159f598735905f98f08b4a0",
+    "bytes": 4966
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_message_too_long.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f6d2a137f2716d849a91337b90df71a1a2f366c0284b5060a072d92a463c69f0",
+    "bytes": 8714
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_OCB.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "00033024b188b5b4c6aff32d256b7610b6c87956d6f740e66062c208148b295b",
+    "bytes": 38573
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_OFB.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b6524643169bb777ebaefc5f9c19f5ba05cc16255b60ab877ab3c2551935494d",
+    "bytes": 7147
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_OpenPGP.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a2beaf0817e61974d66cf63af6250cc820bc8fe4eb883f59431ab7a0697adf65",
+    "bytes": 6804
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_pkcs1_15.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "22f36c945d03b0a4ceefd9cfd4a43fcc525eaad981a08e02e396584de925b172",
+    "bytes": 20130
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_pkcs1_oaep.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "27a6aec144cf027d5992ef281cc217a81883fe762f172d30c7d448ce44668b3e",
+    "bytes": 22574
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_Salsa20.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4964c6d49ecfc58b40113f96dd12246438b6ed4e7bdd7d3841dc7ea4d674faca",
+    "bytes": 26436
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_shared_objects.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e191876baa9dfdc38830079be6e9b8d3e339b6442c4d68b82990c6d8b063bfb3",
+    "bytes": 4247
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_SIV.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ded1c1eb7330863c792672adfe67e9d3ef6206b6ab47067e107f9cdb756c1410",
+    "bytes": 18051
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Cipher/test_XTS.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5042bb3f992f3c73499a4164242514e128242fe8ac146504ab5bd84335cd3fc8",
+    "bytes": 30761
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "453cce94330278c26e48f04c3124bce8d0c137e8b6a8af8f8f56b600ca0d4063",
+    "bytes": 1168
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/common.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "84cd5af07d70eb3f9248000e6e800eb22effa9bd912770c70f5a614369d957f7",
+    "bytes": 9224
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_BLAKE2.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bd4cdc92f365b19d37c2f978b9b4e8bd22a40b31398197c8fc247d4aa4ac71f8",
+    "bytes": 15271
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_CMAC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9916a0b7188fa05739f79268ae2e7dcd6ca24067a823052745c94f4eb195cf29",
+    "bytes": 10981
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_cSHAKE.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c8de728752cfc369376eb2af5ffc422b33235cf324e74f64f1f1668b941fe4c3",
+    "bytes": 6856
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_HMAC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0c0ed7e30bde6fa473cdc27bd547be38cd5650ac7d45ce394ce436b7c763214f",
+    "bytes": 20456
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_KangarooTwelve.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c830aa13ca27276d5d5cd1fcc8b1aa322af491d595bb68902153d21aef69ed5c",
+    "bytes": 19464
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_keccak.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "94f4ee96222621fc5b73f1f30ac96999d5f87f6bd8bb0bd4e8b3715d72fd8855",
+    "bytes": 7655
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_KMAC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "832adbc3d3af88f7462080ae4a6d39ce88db8c64c61d0f40a738976141f09455",
+    "bytes": 11792
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_MD2.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9bbb621b8c2b377131abf9d0c30bcf87d9159ad0635724552931ca73e786901a",
+    "bytes": 2458
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_MD4.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d49a6c42b9d5ad85551938fb2f4942fae22faaf08ac89220cfb36af9782b749f",
+    "bytes": 2485
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_MD5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "56c52fa3618adfc97b3c2a03f1f0f4956043e864cf8d427a8f5a5cf20abb323f",
+    "bytes": 2868
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_oneshot_digest.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ba119b55e426ac2062e72b5734cbcdb1e805bd2270fbf7f362c3ff3472776d4c",
+    "bytes": 2976
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_Poly1305.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4e5f24473c0b0eeba2d9dad6de3872345fef87e3854aff5ce0d8dab186dfb423",
+    "bytes": 16984
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_RIPEMD160.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5e6bbaa3122672b79afc81b2290b9059d1083d57ab3cb4a3f5877044a2af06dc",
+    "bytes": 2433
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA1.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f99faf9a66dfb9e96e8419e5f9bd27864822a205c17475a4568d43ee92af619b",
+    "bytes": 2644
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA224.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f4b5f0948cf4f9474392216150cd7e949229337265a3b889deb848de3eada278",
+    "bytes": 5322
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3d9dc8600110f2b1ff84ae97b94d0e8ea28cbf7a14571f91846829b2fb835ec7",
+    "bytes": 6112
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA384.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "602b335749a245c7538a5e9f7ac99b2d036f800b3cd575da674369b283c718e2",
+    "bytes": 5339
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA3_224.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2420debf427216a45a711df4e2f12a277cd20c420038bc398285a2a13ea4efb7",
+    "bytes": 2486
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA3_256.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "69501d3d534f019ffbc20daf00a7bbb2cdba14c193745d6c4c3c9bbbdd21b52b",
+    "bytes": 2486
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA3_384.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "288de475feec3c96e03f9e1aed0ddad36b78a0bb12f2296854c87b8e750321c0",
+    "bytes": 2486
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA3_512.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "50126039be58a87f905b633b392576ed71a081886a8acc1ce9a65851b26d41cf",
+    "bytes": 2487
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHA512.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e687bce290d3dcc113f507d34709f0fa5ff995713def27e5adc704cd37ed41ae",
+    "bytes": 8043
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_SHAKE.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "09f119cd3405d544fe2ecc6625d8b2ada5ff29f665150b1e5596206530cfc271",
+    "bytes": 3249
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_shared_objects.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "11a36c34491c5beeb2ce1ab2fbe3f617a2f5fd3c3c847d45860123eb5ece141f",
+    "bytes": 2724
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_TupleHash.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "092ea2696a1921d02e030f358a2656da46db59ab0504a03a2154be04af44f252",
+    "bytes": 8694
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Hash/test_TurboSHAKE.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1bace72940068bac744ca5a880de355801a081be1a7f4aee5d099001212539e3",
+    "bytes": 15224
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/IO/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "015908fb91520f5c586d3a98764ed9527e14f5e1f41f646c6d7e5d5c43bfa96c",
+    "bytes": 201
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/IO/test_PBES.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "beefb5d01c3e911050d8a06cc42c52fd622249dfbe038191855f337bbbf8de40",
+    "bytes": 18347
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/IO/test_PEM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f2aa2ead753090353d0c61015d979ab26e5cd2e9efb657cdebbcce626934ec11",
+    "bytes": 3705
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/IO/test_PKCS8.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7bc70d3cc4f99f5a9adf07c690ec165e9436c2c76beb0cfd605491d7b6b71a06",
+    "bytes": 35034
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/loader.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7fa8bcbe1596f43d1796ea1f772624be7d0197587e105a20b31542e0b19940c2",
+    "bytes": 7911
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Math/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "010d16b99be55045a466312398604b0a29598dab40dc70de52e35588b640f30b",
+    "bytes": 196
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Math/test_nat.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "48f1e07d1f5c3bfb02f7c2d109eafdb7b8f507a6771abdb3463c2545cd4e4a8c",
+    "bytes": 8126
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Math/test_Numbers.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "79cebffd57ea7ceb39fbce588d41e91af4624d62333cadb4387b8a012b3a15b9",
+    "bytes": 42308
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Math/test_Primality.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3d5b5b829d314bfd347a7696da253a0f8c9aae104bf80fe679b1433c599f1186",
+    "bytes": 3462
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/plugin.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "17e0298aeaf718885c35e0fc2d92bbf8efc760758fa9f9c929878fc266fffff4",
+    "bytes": 2484
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Protocol/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "941bf2824aab8eaa5c6b6003411463406a42f39d4a9731531351d765cb4ae10c",
+    "bytes": 1151
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Protocol/test_ecdh.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "69ea99d10821f6f619e1dc98de3c65dcdc764a95aab33b32a5b754e42c2f4606",
+    "bytes": 29593
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Protocol/test_HPKE.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ad38496d874cedec327ecabca2c6dcc5ee7bb5fcc7647706f96bff5b0f8a077f",
+    "bytes": 25578
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Protocol/test_KDF.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8efd605437142f116f274827937dda1684182aca4beb497646e6b60336f04f46",
+    "bytes": 48765
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Protocol/test_rfc1751.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "47dba4ee8ea1fd3f082ea78cf19e58c2e8f50cce14b49d59cbc6d236d5c23e06",
+    "bytes": 2011
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Protocol/test_SecretSharing.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "69439694b1ba132dd7043dab0553f506d591b8589c7ac4f793902dc3f38cdc94",
+    "bytes": 8842
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e4df5a0e3827ac13bf50b9212b318370b66b1ec86d2ac672764d7cce1f8824aa",
+    "bytes": 1158
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0f1e6ebfd3121ed36bafbbc680d15144ca64742285a5c1833beb2f90912cbfdf",
+    "bytes": 10553
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ECC_Curve25519.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "94fb6656b4be1b5c376238927b94b4ad4944cecb324784fc63037d4af71b081c",
+    "bytes": 10760
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ECC_Curve448.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5845c2c74fdda82f4451f922877b7bfa8e5371a3cf29a81a59c23ffe3b1b601f",
+    "bytes": 10184
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ECC_Ed25519.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "410e246993919012ca40ca2b5b7681608d65f31a14da451c7045529a20da7dfe",
+    "bytes": 13240
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ECC_Ed448.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a2564677bda0f4c9f8d4eaeb20d1de9c494bbade89d46df8cd6c8d414558790f",
+    "bytes": 17691
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ECC_NIST.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f0d4df0d33a6defdc8d5e58768e8f749abbe3ab1eb4e121c5865bfc2102695a0",
+    "bytes": 52878
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ECC_secp256k1.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dc0ff47132f90ad4ff2a186fc796bd4fe36ed83c55c0508405b223dd04e0cc45",
+    "bytes": 13982
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_ElGamal.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2202eb9668f596bcb2ba9d7fb05c03c7b04044d92eb5b7af92c0e7d681262883",
+    "bytes": 9095
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_Hybrid.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8f9680b71371ad7996cec407cb6fb554827fe451fe61d10f1d453529415acc7d",
+    "bytes": 10789
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_Curve25519.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f3ba4f78d84b4c1ddb95d159afce90cac81d2feb90826d98d49ec6849ec0cb04",
+    "bytes": 11346
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_Curve448.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fa5f6df72fa792c3cba99ce81acab19d48db3be78db0cd5850e343700b73f80c",
+    "bytes": 10875
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_DSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "19eb56c38d61f914ea85d796c016b50bcefaf92992dec75ffb10f9dcb96ffb8a",
+    "bytes": 28932
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_ECC.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4dd052c403017813e37ce1b4fed768120ccc2bea7f8229658fe4619b9f50e6bb",
+    "bytes": 115984
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_MLDSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6dec25dfc10392392fe29d8859591d4e2cf44d3ec13fce02cbc47585124b2f7a",
+    "bytes": 24749
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_MLKEM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "82ca33b90e1a9cad23e33a933cd45effccda300c87c04f9b62d2e3c8470ea4c7",
+    "bytes": 25387
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_passphrase.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "88040e8be1f7bbe7c86e1d49e579ea29da7693f1339d41eee3c76c36903bc06c",
+    "bytes": 10319
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_RSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "84da81ed4e5b929e145d8987d213b5150ca2e095f967dc566338963522eed8f4",
+    "bytes": 29175
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_import_SLHDSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2264a4e72b01e2e453d47f29efbb820186cdbbae7ca8a25a2f397738294cc93b",
+    "bytes": 24931
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_MLDSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2deea9f149f9ccea2ca238df1475f0293dd6770007a5dbdc8eb3e4271a72c0a0",
+    "bytes": 23911
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_MLKEM.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6f6345c8b780f8ef8529a740556e8e62573ae7b203919dc4682fbddc166fe968",
+    "bytes": 13439
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1131eaeb36f0b6db499fe7fceba63dddae61b7895197aafc86330ef7f006aad0",
+    "bytes": 16446
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/PublicKey/test_SLHDSA.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "909f64ee3d06827a6a71a31e17a17216c1e312f13f1046a1c6839b3c704a77bf",
+    "bytes": 41619
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Random/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5122258a7ba4ca4e871eb00de94f845c2f756b8960edfebaf4c1da58ff8f736a",
+    "bytes": 1202
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Random/test_random.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "840dd1f5fb2e09c23da59d57db984bf251806de09b1257d3c95f59946223a740",
+    "bytes": 6295
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "693e65d7557cebd3a2047a5ddc509116753a2b7988e9ba631606cda5d856c070",
+    "bytes": 1092
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/test_dss.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7176886b61dc62e284918fdc3decc64baea97f048f34e70795fb46def02eaff4",
+    "bytes": 64533
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/test_eddsa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a028af639907564abffff89400a1a1557db4ed686502f0f2529c7ab59ed8835f",
+    "bytes": 23454
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/test_mldsa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fbb352b7a5c180b76811e5ca76c911ba0f9a0bdcdb1b884a7e8386ce0291d73f",
+    "bytes": 23088
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/test_pkcs1_15.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b41ab969d8cc846fb13ffa9bd73b5315e2b9f65b9162dd54b4e789ca90349fb0",
+    "bytes": 11465
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/test_pss.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6c1bca879f587d197603cb4461bca54442745e613ff3117639a4443b04a5b59a",
+    "bytes": 13646
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Signature/test_slhdsa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2cb20d95bcaa8064af5633af4b5313ab3514e795ca2cc0bdb31ad90529749950",
+    "bytes": 11440
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/st_common.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d3fae8c73e5e5c2f04839feb51f603fc427acaa9355c54f4fbdb1c0d41ec1782",
+    "bytes": 2148
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a4faffc40aa1720bb3cce950f9ff4b28f08c4ef96710cfccc11eceaac4e07bce",
+    "bytes": 1174
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_asn1.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "28df2759d57ef761b0d0c56882f8e2827f92402a3b860492e71d5dfdc2dc63b5",
+    "bytes": 33932
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_Counter.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bdb3ec76f19bebac5fb3c3c4b8b90861c053f9a664e36e810514519c435235af",
+    "bytes": 1965
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_cpu_features.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "87154bf08a25904df640577fdc762b8ed7faddcc60741dbb07b12c029f86a3d6",
+    "bytes": 2616
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_number.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "df6019d5f4be7d406829c296c7a891119576492711a5e608d4944e8f8050bbd3",
+    "bytes": 7866
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_Padding.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "29c4ea1630b660cc08d70e48e8777a92a4cb698710b45fe0295b7fd6741e1d10",
+    "bytes": 3839
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_raw_api.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9ccdfd0b91db901bceac1f785302c12290d21a9eb2189a89ae8834dc241fecd2",
+    "bytes": 16282
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_rfc1751.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "31e5fc920f6218fd5d2b93b0e762f107f27f7715d3e9760af91d6731d93f8233",
+    "bytes": 826
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_strxor.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fd477a99be0726ef25e20646b2e55e116739b2941b538ca058527a32d37ff10f",
+    "bytes": 8264
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/SelfTest/Util/test_threads.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b30e47cc8304408f57e7fb31e0b0a8d191136397bfa3cd95cc878519923d3c05",
+    "bytes": 2522
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "223e85763bce3dbba9d0b3798e4ff16a0f07d6a88c100b399558da4f502fe62c",
+    "bytes": 304
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/DSS.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bc754f6f4ccf15ee562280d90e3eeb0bf72d79742da079b1a54505a7c0ecb77e",
+    "bytes": 18041
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/eddsa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "187e6f175b254d9f0a5973ce3305a3671d6debc656ab0de070133b14187ff7c2",
+    "bytes": 12316
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/mldsa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d4b8cc33a299c195be2745852add2b2b40a5f4e36df66b567425a37379bc4d0f",
+    "bytes": 12034
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/pkcs1_15.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2550ee7775da7d747b9bd305cf3831cbf762d56afd55a7a2d31c646b3869b3c3",
+    "bytes": 7930
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/PKCS1_PSS.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "faf7ff8d7234c0df9f467942a9a50807cf720f0d16fc6c19d92cbb3f557b73f9",
+    "bytes": 1337
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/PKCS1_v1_5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6b89faea05c9621e68d98885e2dcdd133df3a7784a618c2c5faf607305743846",
+    "bytes": 1132
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/pss.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5a7cd1f3c8cccaa2769c8f29c3cec5cd5bf8e1f33bd2dbc65c398d848f985a6e",
+    "bytes": 13316
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Signature/slhdsa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c8929e4c1d7cd7cdc356400685c6cd634018477337b27581e13b92342623306b",
+    "bytes": 10048
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8c875b3fbd34cc64eb65016e7a598389a54cb8df2370b249b6201e40afc97b12",
+    "bytes": 1938
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_base64.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5038869ca5a61d50b21ca548e99355bce3977b7a27f6102ae728d304af9942c8",
+    "bytes": 10752
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_bytes.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f09e3bc906886a4f5e9a73cc423f23405af4eb67d3228c85eeaedd0eaaa76131",
+    "bytes": 769
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_cpu_features.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "532a3792006b0ce69ae778d2cddc6a7e91fd87639be2a4f1da2a52d02bf35d02",
+    "bytes": 3686
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_cpuid_c.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e5c00cb84d10bc0d3d68d77fd5a480c5ea5f3f9c0cd096d0f944606b85d32ccf",
+    "bytes": 10240
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_file_system.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9153706d78c07b485b4b70334958dc3375bc1a1810d38cfa55d09210ca844b34",
+    "bytes": 848
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_raw_api.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c18d684da98b19b12bf9ab997d54b190ab7dc73c9122e2bb07bd179812c0379d",
+    "bytes": 19299
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_strxor.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "214e9907cdeb369063922cbd9ff4db2269198385224524868288b2bf03745f3e",
+    "bytes": 10752
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_threads.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a83d85e7a459ad625ceb9f4faf556ec5685745bb59d98b0bd516450017b6c718",
+    "bytes": 4050
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/_typing.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c26025d66199948f44ff0c30c50a919feb9ba8650b6ef03af9430514c49921f6",
+    "bytes": 822
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/asn1.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b62eb08415c910e3d14f8c45a3470d3047798123ef6aba01ec817eb82e4fc21f",
+    "bytes": 40682
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/Counter.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2ef0d1dc0354f166bec5b12cf05293c3991701433daeb4630e666e1d7f21eb82",
+    "bytes": 3887
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/number.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3eda3757071654deb0312b45540ef2af057364fda280b0ab7f47ec5850606239",
+    "bytes": 95328
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/Padding.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ac0be57c84d238db8141eaaef40effa94750aea9a0fbabc3b195126d6c605082",
+    "bytes": 3173
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/RFC1751.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c772f089a8df6801bdee30df8238b5b45eb00bd8d56f9b2c7ce5f09fbbabbc31",
+    "bytes": 21626
+  },
+  {
+    "file": "sdk_helper/site-packages/Crypto/Util/strxor.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d63ff6ddcf12c5cafc3bab32af1be54f6a05bb773a0cbeedcf3ea6148848e54e",
+    "bytes": 5275
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "30fa8d0cb65b5ea19a35d5f1005862a853ca1105e3bb68cd42109ecbafb97893",
+    "bytes": 868
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/codec.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "33648658dedcb3fe81df6426293c9337ac50199798420436c225f7fc347a9681",
+    "bytes": 3438
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/compat.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4732f2e90402765f7bf3868585bd845fd10a1822638343f73e294675e5d7731f",
+    "bytes": 316
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/core.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3f6ebf5d5c9cb8c4d9d51da634ad594445733399af4f375a6c15dfc99554d4b7",
+    "bytes": 13246
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/idnadata.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "486f2385a184e778a20fa078f69b76a704effd4bc295c89613e379e28476a785",
+    "bytes": 79623
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/intranges.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6a652d91d8587101bc66bf82a0c33f91545a731922bc2d568313756fadca29d5",
+    "bytes": 1898
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/package_data.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fc251abcec686e76f2346d852f21e837c4073f740cf56d6d2aec3b7aaf50c019",
+    "bytes": 21
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/py.typed",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/idna/uts46data.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1fd277e55903d05f4bf6628eaa378d19dd80f956ba1653e8cfa273e0aee1fa9b",
+    "bytes": 243725
+  },
+  {
+    "file": "sdk_helper/site-packages/idna-3.11.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/idna-3.11.dist-info/licenses/LICENSE.md",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b7a336abf3b04e180ec065cdd16e705d079e1cc7a14f910aa6e9187f36b9cd87",
+    "bytes": 1541
+  },
+  {
+    "file": "sdk_helper/site-packages/idna-3.11.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7c2c12c30f52ba237c4c81e59454804944025b9e6102cf1dcca9ebf5168411b0",
+    "bytes": 8378
+  },
+  {
+    "file": "sdk_helper/site-packages/idna-3.11.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8b443a41ab6498eaa96b4111fd84d053e0fd69c8bc93133d014949fcacb00a62",
+    "bytes": 1392
+  },
+  {
+    "file": "sdk_helper/site-packages/idna-3.11.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
+    "bytes": 82
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/licenses/LICENSE.rst",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2b93b8317e7d3b254e79373ab70e711eef6f7c17838d2174223bf8a011d0cfe5",
+    "bytes": 3768
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/licenses/src/mldsa-native/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e6419564d3f08011e7bbdb00b5203a91ed0c1f4b5b0501366282247c8bd082bb",
+    "bytes": 16457
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/licenses/src/mlkem-native/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ad5af590b1ddce86d4bc5272afbae1cd8bb70233aed7880ed76a808005e11d41",
+    "bytes": 16431
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "35536e9577d04b4efc3ae44a5a30584d4c3fadc1115a788567b48eeed3f41055",
+    "bytes": 5362
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "66a1a0f4858cadec5cb3407d94da600a2283a2d5229b66aec9ba8c1c1a19feb4",
+    "bytes": 42060
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/REQUESTED",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/top_level.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f96db04ed9317354273d43d1a816746ccc2b843f31443d771c8a1b157fb00ceb",
+    "bytes": 7
+  },
+  {
+    "file": "sdk_helper/site-packages/pycryptodome-4.6.0.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8b80ade60d4c159c15f7c78798d986b1facf81fd5e399da5e320b52fd0ad6b94",
+    "bytes": 99
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9800bf41cb6bfff678df0ffeafd121a2abd5b49954d7df92f28e59e1e2d6be64",
+    "bytes": 5044
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/__version__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9d9df14f61e842310e2f8396ec2336b415adae97dc95ac6e4b3ddb4197ff99b2",
+    "bytes": 435
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/_internal_utils.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f7fedf71d61f3050dfc8ae210f63ac4608868aaf240f0759706b91aa43f94758",
+    "bytes": 1502
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/adapters.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f64950f522f0f5a56627b957064093c462dcbd6cf7e33116848238db01b53e61",
+    "bytes": 26172
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/api.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fd96fd39aeedcd5222cd32b016b3e30c463d7a3b66fce9d2444467003c46b10b",
+    "bytes": 6449
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/auth.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2875df9db347d857b8add1892b7ada2f83b79f1917c9494b8b324904482e8527",
+    "bytes": 10170
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/certs.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fd9c6b83359cef90ff6c4eeeab8dcc2388da382ebca7d00a499b3c0b434a87e4",
+    "bytes": 430
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/compat.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "27bb088d1e97a031a9e494d5ccec642b97d2a145546bf3e373b8916610161a62",
+    "bytes": 2142
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/cookies.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6cd8be8aa123e0d3d9d34fa86feac7bf392f39bccdde5129830de0ea9692dd7c",
+    "bytes": 18590
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/exceptions.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9de3a402478aedebd939faa1b48495b0714894e888267e65071b52d014c56a50",
+    "bytes": 4261
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/help.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bccadffb7379b8e92c9c5a2a4cb1f36c66f7570dbb5b085d85d04984fe652fed",
+    "bytes": 3802
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/hooks.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f5fad88402ec2c19071fbe86f8762abc0becb1296ed42d5becbebc700b3e1398",
+    "bytes": 734
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/models.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "24733d202d7636316123a24a838d51d5d664326798dfc840695876eb2989fadc",
+    "bytes": 35465
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/packages.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fe0d2067af355320252874631fa91a9db6a8c71d9e01beaacdc5e2383c932287",
+    "bytes": 904
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/sessions.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "81b9a5b0d4a2f7ab088a0d26aed1f3640653fdf388593a1ef989d6eefe69b4a2",
+    "bytes": 30645
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/status_codes.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "889500780db96da4ddc3ee8f7c3d1e178aa1a48343251248fb268cab1b382c42",
+    "bytes": 4322
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/structures.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f886e6855cf4e92fb968f499b94b6167afba0fd5ce8d1b935c739a6d8d38d573",
+    "bytes": 2912
+  },
+  {
+    "file": "sdk_helper/site-packages/requests/utils.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f67cc0678da27abc9e3f3659d40758f89cb4310be5b7755ebcb0d7d73a4cf2b5",
+    "bytes": 32966
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/licenses/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "bytes": 10142
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/licenses/NOTICE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+    "bytes": 38
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a984181a5ecc84a63e6f0b60eb575890ffe34426e5351955d342aa2b3147b823",
+    "bytes": 4822
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b0b28747bfe200d932fe83c0b3e89d275b18c90961d520859adab22d6b795847",
+    "bytes": 2867
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/top_level.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7cc4959877dbe6b6c63a8eb1bfe3bfb545fa8fe5b28b1b2c13e4a7c1c0d1c4d4",
+    "bytes": 9
+  },
+  {
+    "file": "sdk_helper/site-packages/requests-2.33.1.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "69e6228a0d35958183cc1812f07c565ce837b95eb51bd8a33acba9fa4f68d6c9",
+    "bytes": 91
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0e8ac7115c755994a968fa865bd1b2f2075edea715c17e91d62af2cc52c13392",
+    "bytes": 305
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/arm64_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ddadd814eccd0a312bb43da7b4f2298690660bd5698c27edc306b1d981cff972",
+    "bytes": 7873
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/arm_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ace0c3e49f61649034a1bec4279576b67e064df146ea8062c67e68dc14e6eb7b",
+    "bytes": 4284
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/arm.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7746a8a6714ddfce7036a3d41c4d26c59b3edaf532458f8a8a35127eb61b0381",
+    "bytes": 5614
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/arm64.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a0f19ff95563eb45ec1b78dfd759e1b23ac19ee562ee8554a5270bb53144621c",
+    "bytes": 9362
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/m68k.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1647203eb80ee34891ff7ec217e3d2b6b1b14532df32d33e75a5738b546050b1",
+    "bytes": 1629
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/mips.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3aa91f7c2aeda746abfe1fb44e4de3cbe866517a478f1acc7739b7e6474754d",
+    "bytes": 6747
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/platform.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a1b9ae7e9384ad18942b7abaaaf62d51d604e3722753d7e20dd1b82b1eb00b9f",
+    "bytes": 7076
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/ppc.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "402f7db37c4a4f8b90c5e2f80b85dee031d814b37aed7c5a671a601f4a42a80c",
+    "bytes": 11225
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/riscv.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "313cf8db927aa8501496ff5c89fffc2a690837fe394a25d7dcbd7d4caafa7e64",
+    "bytes": 9919
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/s390x.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "591db40b7c93b1584da3b93a98ccc01ef2df89c9be3c3d348721b8cccff187c8",
+    "bytes": 4518
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/sparc.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4f4ffd28c02be0fe1f18695f755b8a5964d07d563c5f32156c716acf69e96bc5",
+    "bytes": 4227
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/tricore.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4a6baa756c91c2ef74813d95800d556e89b133a860ea6970160332f32aaa3fab",
+    "bytes": 4146
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/unicorn.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0414b3948a8bdd3f28451f7f2ae03b5c790d08ea93e6e02b2e4db19a0de49507",
+    "bytes": 54032
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/include/unicorn/x86.h",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dd75a7680a5552717a4abe559c10f5b805f7c68ae6f2be9729387f2300860c0f",
+    "bytes": 41722
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/lib/unicorn.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1",
+    "bytes": 9598976
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/lib/unicorn.lib",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "60a95ffb6572942b7db1f57901d23e664ed22a54a7d92dfcad15fc3e3ef1f724",
+    "bytes": 49894000
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/m68k_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "af95f32f2810fe19888ac723db70c74c7fb1df2bc8ba3578ede0a28b8eca94a7",
+    "bytes": 1144
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/mips_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "087925a25a128662e095bb861af3c38a2a6c522fc21e222e31b71aeacaaa63d3",
+    "bytes": 5160
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/ppc_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "11e0c52a1c137874352119fb3d1621639079feda6574ee575271ef683a0a8f17",
+    "bytes": 10880
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/py.typed",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/riscv_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "86e08d5f6327d154306d5d02899331892de6f44020ff86900a84d2b212205925",
+    "bytes": 7270
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/s390x_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4f6194d1697d8684921782a81f494458dc859f8ebf2f78e30f673bd5f7cd590f",
+    "bytes": 4101
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/sparc_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9dd58fa5aeab225a0f8186f653f5c8fc5fd161b75ccc6a541e5af79f36af2698",
+    "bytes": 3381
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/tricore_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "88310f61e12b731b2550031eb6423fbf815e66428b483132d3df47614c9d53ae",
+    "bytes": 3199
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2aed71e6d5bc60807198cdcc3ed43a485a7acae1f41f08d986137afc55df2029",
+    "bytes": 321
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c21d7c49f62296591a5f09ed0119ef95083b82f5f3f66b829578784c7b164368",
+    "bytes": 3258
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py2.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b82ccc7c00762e10f0326e8d8ad4381872cf531799d5e003ad52c9d7ac61ae42",
+    "bytes": 39639
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2cd4a0d95ef236b5b9e3efb68b20fb6a6d1fb4190db2e9cc0a6447eb2c0aa755",
+    "bytes": 24
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/arch/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/arch/arm.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d486ff4a9c3f797e5e57a5201a1e2304b97a54b6bc61e320062f1290f4e3dc33",
+    "bytes": 4108
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/arch/arm64.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2e393f3f863da1576619e03abcbda2a2e2e54d673aac98979cf0b6caed8926b4",
+    "bytes": 5040
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/arch/intel.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b3b8338a85ac74623e7a67dfb4f44dc9933786a329e64d772987490dbf751637",
+    "bytes": 5453
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/arch/types.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "525ed179db874a13291f9469bd6243e7293aba17454de9b10a9227106d093787",
+    "bytes": 2774
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/unicorn_py3/unicorn.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b4de7d560790a587157b17edd71c83b4f2d2bade2447d1a5433c497468ac8aeb",
+    "bytes": 54301
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn/x86_const.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d7663db6425f52838f3e79e45a8fe22b6c02be7edb44367ea2118aec04ee5728",
+    "bytes": 41605
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn-2.1.4.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn-2.1.4.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6fcd483933e356688ad94de631e862787cd537b5b579769a485db676b89741eb",
+    "bytes": 4330
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn-2.1.4.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e08573276a97db4e10f6d8c45fe0341a2ce7542abf69563dde91d0f2cfd9b204",
+    "bytes": 4660
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn-2.1.4.dist-info/REQUESTED",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn-2.1.4.dist-info/top_level.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ec0c03f370a783d55b68e240432c15850ec60ac7b8aa1cbb20eafec6dd512b71",
+    "bytes": 8
+  },
+  {
+    "file": "sdk_helper/site-packages/unicorn-2.1.4.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f845f90d0ccd190128c8bf7d43ed0fd3e0fe0976dfa9a7de9da01e89243f51f9",
+    "bytes": 100
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "24ca35b60d67215d40789daf10d0bf4f17e5d1ee61e86ce5f43195935ad645ba",
+    "bytes": 6979
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/_base_connection.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4f57301f7461cecac187a073dc03865436e846c13bbde8a3a993d75d04d1d918",
+    "bytes": 5568
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/_collections.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "52f57b52ab464d229dbf0f0dfcbc56b848a464b9b9801d7315f4d9607f4a8409",
+    "bytes": 17595
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/_request_methods.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "802785f3948efd45385a83f0607228cffb70f9e33f1153a42c5a7c385b02ec30",
+    "bytes": 9931
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/_version.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bca13ca2bd269aa82c16955bec5626b3e9cd39508f3c01227e0c55ad368f072c",
+    "bytes": 704
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/connection.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d5947682a7c5748cd36085301742b99dfb60dba84ba94e67af5c874dd29bed60",
+    "bytes": 42800
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/connectionpool.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "64486e76c6bc048b9b0f63345e8c4106c8f16ec5f0320512707ee843d8be8f56",
+    "bytes": 43371
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/emscripten/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c325ef7bcae6a97eecd8aa91401c43e56978f23cd63e7e7ed6efd7a100442d57",
+    "bytes": 836
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/emscripten/connection.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "822125b01a14b0a55445b6736fc182ac99aa5b6dd79ef8f668dc90545e36b258",
+    "bytes": 8960
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/emscripten/emscripten_fetch_worker.js",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cf5937cd9e3f84329ddfeb4def0cf3f0b1e31c2da9c4dfeebbc07793d0fd0377",
+    "bytes": 3677
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/emscripten/fetch.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e7171dfbebe217165dda7072d1a2bbdddb49f53b21d7261953f4945f09f089b9",
+    "bytes": 23520
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/emscripten/request.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "98bdbcb33cb52af137349856a2be633666aba7c830a650d4fbb8301996398344",
+    "bytes": 566
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/emscripten/response.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ee854f10d6191eecc4191b46e341e89e91f9b402181ec19c1cf6c9b7667453e6",
+    "bytes": 9507
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/pyopenssl.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e1ac138dae28ddb7931931a6996a3fdeb068120ce37bde50e1b816cf88a24b1f",
+    "bytes": 19724
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/contrib/socks.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "781d9e59fbbc5b3d5f9feaafaffa84fdd64071e724d8d72fed7435e4396f55b5",
+    "bytes": 7547
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/exceptions.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "79e43bee726317dedb3fa4af08ae209b1e81a5064a53cca3bccf80203c19757f",
+    "bytes": 9952
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/fields.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1427fb5142d291fd7472e4d15164d0112cf1825d564fc7b6682cb791fc998a7b",
+    "bytes": 10829
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/filepost.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "53c78d67e9a928a1e1ae56c7104893c7180ad7a21e8e111aeeecf8db2a80fdd2",
+    "bytes": 2388
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/http2/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c73ac0487ed1e4035190f24ea2de651a70133aadca2aec97cc8e36adc9f09aab",
+    "bytes": 1741
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/http2/connection.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6c7307e9f36f6adc173eb2aaadc9fbe32037a5459ca8f0e9a672b52dc2826cff",
+    "bytes": 12578
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/http2/probe.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "9e7024a9b8406a43a217be6bcfb5b4b9d677f047a1fee0fc7e357be0def71442",
+    "bytes": 3014
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/poolmanager.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3583f9be429f69d19d75a05a71493acfabbcad33fdc200851868d5b5fd6691c7",
+    "bytes": 23811
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/py.typed",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "51a0ae3c56b71fc5006a46edfb91bc48f69c95d4ce1af26fd7ca4f8d42798036",
+    "bytes": 93
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/response.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d950ed1fd2ab60d40b51b0d81d9dc6830cc7dc96698649ff268aad07ba3392dd",
+    "bytes": 52931
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/__init__.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "faa792d1071e8af6b3bc110a0cd142008fba00271d0ce1384ccbe8ed22cd9404",
+    "bytes": 1001
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/connection.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+    "bytes": 4444
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/proxy.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b1e3fcf90e41e9b07474cb703e3f98719650df4bc7b8ba91bbeb48d096767f3b",
+    "bytes": 1148
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/request.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8ada670bcba0ec3e2755f0e6194091325824011510d77aff5ccc529f34f09a91",
+    "bytes": 8363
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/response.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "bd013adfdba81218f5be98c4771bb994d22124249466477ba6a965508d0164e0",
+    "bytes": 3374
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/retry.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "58e7081d56b129ff9d55bf3d9546e9bdca5e33bacd605fefb0ab0238ac35d19f",
+    "bytes": 19235
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/ssl_.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "63d44d9160887a10f1211bf21671d48e23253e8966dfaf0660cc9ad9874339a8",
+    "bytes": 19929
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/ssl_match_hostname.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0e2ec353bce892896d6a94ff1744a3db57df631c1a4bf704e5aa4eb70b9e7b20",
+    "bytes": 5845
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/ssltransport.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "133e0ef2947fbd3f1d6a7fc5bea0584ba7600df05710c7d57ebcdc754a167e2e",
+    "bytes": 8847
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/timeout.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e1e4f5155799654ee1ee6603d49ab639735ee1fc5e91d36f868594919bac4690",
+    "bytes": 10346
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/url.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "59187e4cc617a2c9a0a7c9bc953e07e6ca681f0e7252395c3027d4e77024a00b",
+    "bytes": 15205
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/util.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8f795b64ad633f28b00f7e13f08809cdd5846554fee04fb4bd82098bd52378d0",
+    "bytes": 1146
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3/util/wait.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fe987c22b511deca8faa2d0ea29420254947e30ce419e3390a2c80ed7186b662",
+    "bytes": 4423
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3-2.6.3.dist-info/INSTALLER",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "bytes": 4
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3-2.6.3.dist-info/licenses/LICENSE.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+    "bytes": 1093
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3-2.6.3.dist-info/METADATA",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e91390cc9af49b019738f1d739b5cd925130c32e9d3e6acc0863c21c5d9882ef",
+    "bytes": 6901
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3-2.6.3.dist-info/RECORD",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f6d0e1585b38bff81168467046997ee885ddd6b3e939c74f9ef3bc13f672ffe5",
+    "bytes": 5527
+  },
+  {
+    "file": "sdk_helper/site-packages/urllib3-2.6.3.dist-info/WHEEL",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "58b82a17209f9bf2804afe161f2632d0fde933f9bb2792fd936b2474a2e2ac2f",
+    "bytes": 87
+  },
+  {
+    "file": "sdk_helper/sqlite3.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a",
+    "bytes": 1583608
+  },
+  {
+    "file": "sdk_helper/unicodedata.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488",
+    "bytes": 1140592
+  },
+  {
+    "file": "sdk_helper/vcruntime140.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+    "bytes": 120400
+  },
+  {
+    "file": "sdk_helper/vcruntime140_1.dll",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+    "bytes": 49776
+  },
+  {
+    "file": "sdk_helper/winsound.pyd",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "100e8d676777603c7258daf9b2f23ef001f09f1596d8708de359326fff72bddd",
+    "bytes": 31736
+  },
+  {
+    "file": "sdk_licenses/certifi/certifi-2026.2.25.dist-info/licenses/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+    "bytes": 989
+  },
+  {
+    "file": "sdk_licenses/charset-normalizer/charset_normalizer-3.4.7.dist-info/licenses/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+    "bytes": 1092
+  },
+  {
+    "file": "sdk_licenses/idna/idna-3.11.dist-info/licenses/LICENSE.md",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b7a336abf3b04e180ec065cdd16e705d079e1cc7a14f910aa6e9187f36b9cd87",
+    "bytes": 1541
+  },
+  {
+    "file": "sdk_licenses/pycryptodome/pycryptodome-4.6.0.dist-info/licenses/LICENSE.rst",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2b93b8317e7d3b254e79373ab70e711eef6f7c17838d2174223bf8a011d0cfe5",
+    "bytes": 3768
+  },
+  {
+    "file": "sdk_licenses/pycryptodome/pycryptodome-4.6.0.dist-info/licenses/src/mldsa-native/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e6419564d3f08011e7bbdb00b5203a91ed0c1f4b5b0501366282247c8bd082bb",
+    "bytes": 16457
+  },
+  {
+    "file": "sdk_licenses/pycryptodome/pycryptodome-4.6.0.dist-info/licenses/src/mlkem-native/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ad5af590b1ddce86d4bc5272afbae1cd8bb70233aed7880ed76a808005e11d41",
+    "bytes": 16431
+  },
+  {
+    "file": "sdk_licenses/pyinstaller/pyinstaller-6.19.0.dist-info/licenses/COPYING.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dcf75fdb959db1e3b41c0f8505069d2ece781b5ec6b3d0a4d30975cfc6580245",
+    "bytes": 32138
+  },
+  {
+    "file": "sdk_licenses/PYTHON-LICENSE.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+    "bytes": 36874
+  },
+  {
+    "file": "sdk_licenses/requests/requests-2.33.1.dist-info/licenses/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "bytes": 10142
+  },
+  {
+    "file": "sdk_licenses/requests/requests-2.33.1.dist-info/licenses/NOTICE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+    "bytes": 38
+  },
+  {
+    "file": "sdk_licenses/UNICORN-COPYING.LGPL2.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+    "bytes": 25383
+  },
+  {
+    "file": "sdk_licenses/UNICORN-COPYING.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6f04ae8364d0079a192b14635f4b1da294ce18724c034c39a6a41d1b09df6100",
+    "bytes": 17992
+  },
+  {
+    "file": "sdk_licenses/UPSTREAM-LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5aa1c62798004b8a827cb147234a81aa88c92d2d4fe55e9718860cc9b475c1d6",
+    "bytes": 35151
+  },
+  {
+    "file": "sdk_licenses/UPSTREAM-NOTICE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "b5f79a02574a80fbd8a35ab3e66e80c702382f5841979bd6fc49e3ccba8951c3",
+    "bytes": 13853
+  },
+  {
+    "file": "sdk_licenses/UPSTREAM-THIRD-PARTY-NOTICES.md",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "fc20a42bb008ac0501d1edc3658f2e30e4f80f4256ad0b5137eea87473960536",
+    "bytes": 17211
+  },
+  {
+    "file": "sdk_licenses/urllib3/urllib3-2.6.3.dist-info/licenses/LICENSE.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+    "bytes": 1093
+  },
+  {
+    "file": "sdk_playback_helper.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c5e25005461601c2aafdb1d38824be7818d3b7a2cebcc7615332618788efa3d5",
+    "bytes": 13772
+  },
+  {
+    "file": "sdk_vendor/resolve_cli.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4f11d7719a05d8503a96a442a8d4589d555784400c151bf835f1df256b123832",
+    "bytes": 20480
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/medusa_wire_tables.json",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "7d2479a9375b642a6d0b0e1d18548e0505f1c142f637513533a182d69b87955b",
+    "bytes": 4652
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_account_device.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8ca77538b951ba5e98c8a7c1e2702c687e37e882db26c57c344fac96d12ae414",
+    "bytes": 17605
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_account_medusa.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "1ec6376d9ebd040b1dc449ff6102a29a505311404ac3c66d2f6a4a7a32fc4f3e",
+    "bytes": 4777
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_account_medusa_cipher.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5672ebc36fbec810531c611cf1c58a5fe7577c4cdf64b02e65819a717d3121d1",
+    "bytes": 4700
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_account_medusa_digest.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "293cdc0916f2b319e748f5c4f50c18218179179126fcd2e7f85385180ee067c0",
+    "bytes": 2673
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_playback_digest_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3c63f7ca53cda35bd0c0bb5fe5cce9961634b8995bd23928b1cde9f76f6419b9",
+    "bytes": 1260
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_playback_medusa_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3017b4e64cdbfbbb40581d631d01fb8c3bc89def1d835c01448b08dac479533f",
+    "bytes": 5332
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_playback_request_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e64de301de9300d4fa8d8f1aeb782b79d86d82404b54e04cf1d7d98a8fe4d7b9",
+    "bytes": 3830
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_playback_signing_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "95992dc65ab2097f4bb1e4a7d5c78628ab0467ce196fb9b9fc194c147574d2e5",
+    "bytes": 1684
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_assets_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6fd105d835db0c3e44f638813ba6ae685f02da38c11a33c7bb67a4ea9f4c4acb",
+    "bytes": 7416
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_bootstrap_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cded521c105279b746fd4aa3f0dc26d1ef3beb814f4e122becb646937f01d2a3",
+    "bytes": 11413
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_core_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "e798e77ee7d249b03a6e55e50538d0bd5eebd569f507c8c0bf8f5178b6ca41b7",
+    "bytes": 14156
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_exchange_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d80a5d15b33a92a08eb97c112c19b5342384275badd922833231fa8335ff54e3",
+    "bytes": 7826
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_materials_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "5931a18bacc3891f22aa2a9d2f20e88a1b4477eca550c03ac54c4ccff64abfdc",
+    "bytes": 5352
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_recovery_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "49116671e82a4c710961db6270d8b9fa2c3a445403a73d32258418892dc9bef8",
+    "bytes": 5962
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/phone_sdk_session_v5.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "d122b70268ae1a8e06c190ee95f5b0c6ffdeb4347bbff92180ac9c35ec276694",
+    "bytes": 19220
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/vendor/pkcs7_padding.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2853bfc13e7c6f767970ce17a952cdd068a568a3d01cc5f2a8e13826b8e90aeb",
+    "bytes": 940
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/vendor/TTEncrypt.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2ac65ca1384fa94cade7246deeb066378724b7b2bc26cb76d22bbad024180f5b",
+    "bytes": 78512
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/vendor/XGorgon.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "2236de459d49db6e5fe3fbba57f0498f3085d26836e0645d08f4ab0eb754dd97",
+    "bytes": 4421
+  },
+  {
+    "file": "sdk_vendor/vendor/phone_account/vendor/XLadon.py",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "6c9ce9e82962d7f1ae27707758945afbf021a856fbbc5a07a857a1fcc398068b",
+    "bytes": 3593
+  },
+  {
+    "file": "sdk_vendor/vendor/SOURCE.md",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "dccd1a8514df83aa2047f0e91dbf0878d91fbdba73da26bffc1c2b0feb02f137",
+    "bytes": 1008
+  },
+  {
+    "file": "worker.cjs",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cf64e106eb168d5c0d4e37d87f86fc60da98b9562c5d79861670ed5c68a56009",
+    "bytes": 15638
+  },
+  {
+    "file": "sdk_licenses/CPYTHON-3.12.10-embed.sigstore.json",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8aa5b4e555fd8b73b3dfef2f04328739f52d30706655930dcdf6111603d015be",
+    "bytes": 4915
+  },
+  {
+    "file": "sdk_licenses/SDK-SOURCES.txt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "cad121b97fb6d250c338c749fb19da517c46135612deba00a51e0cd1b1ae843e",
+    "bytes": 1752
+  }
+]

@@ -1,0 +1,2 @@
+# Runtime manifests verify exact file hashes; preserve original bytes on checkout.
+* -text

@@ -1,0 +1,4 @@
+3261f301688a7550184ba4faaec7b29222b1f5ae115aa491c69418ddca2995dc  hongguo-downloader-7.2-win-x64.exe
+dc348745552f73e6413c78c496fbecef0f99d0d992c5cc372a1a801686e04730  librempeg-cb1f8f3-x264-b35605a-win-x64-corresponding-source.tar.gz
+3ff04629750c963378f400b01b624cc4d380928a88fc359ad252002b2ee67647  $PLUGINSDIR/app-64.7z
+efe73dd0b3fcf32005d2d48b9f22f89deadd7ef1461c4c5535f4254f11686ef2  resources/bin/librempeg.exe
