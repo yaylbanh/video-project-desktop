@@ -94,6 +94,14 @@ class SourceTests(TestCase):
 
 
 class PlaybackClientTests(TestCase):
+    def test_sdk_probe_provider_is_explicit_in_worker_request(self):
+        client, process = self.client({"id": 1, "ok": True, "media": self.batch_media(IDS[0])})
+        client._provider = "sdk"
+        client.resolve(IDS[0])
+        self.assertEqual(json.loads(process.stdin.getvalue())["provider"], "sdk")
+        with self.assertRaises(ValueError):
+            source.PlaybackClient(provider="unknown")
+
     @staticmethod
     def batch_media(video, **changes):
         return {"source": "app", "vid": video, "url": "https://fixture.fqnovelvod.com/a.mp4",

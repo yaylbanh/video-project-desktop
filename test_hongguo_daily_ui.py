@@ -139,7 +139,8 @@ class DailySourceUITests(unittest.TestCase):
         self.assertEqual(reader.call_args.kwargs["rank_limit"], 50)
         self.assertEqual(reader.call_args.kwargs["today"], date.today())
         self.assertEqual(reader.call_args.kwargs["ranks"], [])
-        self.panel.store.ranks_due.assert_not_called()
+        # Ordinary scans re-read the selected boards only when they are due.
+        self.panel.store.ranks_due.assert_called_once_with(self.panel.boards)
         self.panel.store.save_app.assert_called_once_with([])
         self.panel.store.save_app_updates.assert_called_once_with([])
         self.panel.store.cache_filter_facts.assert_called_once_with({})

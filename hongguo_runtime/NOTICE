@@ -341,3 +341,20 @@ Their supplied license texts, the Python license and upstream notices are in
 sdk_licenses; the portable runtime also retains package distribution metadata.
 Build inputs and helper source are provided by build_sdk_playback.ps1,
 prepare_sdk_bundle.py, sdk-build-requirements.txt and update_sdk_manifest.py.
+
+
+2026-12-03: Current single-episode playback compatibility
+-------------------------------------------------------
+current-playback.cjs and the opt-in currentAppProtocol envelope in
+playback-signature-v5.js are adapted from N3urda/hongguoTV (GPL-3.0-only),
+commit b993185f39c53ea99147f11b066e4ef3a7387ce1:
+- kotlin-tv/core/src/main/kotlin/com/hongguotv/core/MobilePlayback.kt
+- kotlin-tv/core/src/main/kotlin/com/hongguotv/core/Signer.kt
+- kotlin-tv/core/src/main/kotlin/com/hongguotv/core/V5Constants.kt
+- kotlin-tv/core/src/test/resources/signing-v5-playback-envelope.json
+Source: https://github.com/N3urda/hongguoTV/commit/b993185f39c53ea99147f11b066e4ef3a7387ce1
+Changes: JavaScript port of the 74732 flat gzip single-episode request and
+complete device envelope (field21=369; zero flags); existing independent
+registration, cancellation, serialized requests and exact-episode media checks.
+The old signer remains available without currentAppProtocol for legacy tests.
+No captured account, session, device identity or SDK binary is bundled.

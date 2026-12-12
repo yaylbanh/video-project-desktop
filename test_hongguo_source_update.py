@@ -240,6 +240,7 @@ class UpdateTests(unittest.TestCase):
         stopped = threading.Event()
         class DelayedClient:
             def __init__(self, **kwargs):
+                assert kwargs.get("provider") == "sdk"
                 self.running = False
             def resolve(self, *args, **kwargs):
                 cancel.set()

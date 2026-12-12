@@ -362,7 +362,10 @@ def resolve_series(text: str) -> Series:
 
 class PlaybackClient:
     """One persistent provider process; credentials stay in process memory."""
-    def __init__(self, runtime_override=None):
+    def __init__(self, runtime_override=None, *, provider="current"):
+        if provider not in ("current", "sdk"):
+            raise ValueError("Unsupported playback provider")
+        self._provider = provider
         self._runtime_override = Path(runtime_override).resolve() if runtime_override is not None else None
         self._worker_runtime = None
         self._lock = threading.Lock()
@@ -579,6 +582,7 @@ class PlaybackClient:
         try:
             process.stdin.write(json.dumps({"id": identifier,
                                            **({"video_ids": video_ids} if batch else {"video_id": video_ids[0]}),
+                                           "provider": self._provider,
                                            "quality": quality, "timeout_ms": timeout_ms}) + "\n")
             process.stdin.flush()
             line = responses.get(timeout=timeout_ms / 1000 + 10)

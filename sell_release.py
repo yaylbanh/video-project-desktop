@@ -16,14 +16,18 @@ APP_NAME = "VideoProjectManager"
 # Keep a separate reviewed inventory: the source manifest supplies hashes, but
 # cannot authorize extra files (including private SDK state) for distribution.
 SDK_FILES = tuple(json.loads(Path(__file__).with_name("sell_sdk_files.json").read_text(encoding="utf-8")))
+CURRENT_SOURCE_FILES = tuple("current-source/" + name for name in (
+    "DeviceRegister.kt", "LICENSE", "MobilePlayback.kt", "Signer.kt", "SIGNING_V5.md",
+    "source-origin.json", "V5Constants.kt"))
 RUNTIME_FILES = (
     "app-source.js", "playback-device.js", "playback-signature.js", "request-signal.js",
-    "mobile-playback-v5.js", "playback-signature-v5.js",
+    "mobile-playback-v5.js", "playback-signature-v5.js", "current-playback.cjs",
+    "signing-v5-current-envelope.json",
     "hgm-playback.cjs", "hgm-native-worker.cjs", "hgm-profile.js",
     "download-quality.js", "sm3.js", "worker.cjs", "source-manifest.json", "node.exe",
     "LICENSE", "NODE-LICENSE.txt", "NOTICE", "README.txt",
     "sdk-playback.cjs", "sdk_playback_helper.py",
-) + SDK_FILES
+) + SDK_FILES + CURRENT_SOURCE_FILES
 EXCLUDED_MODULES = ()
 REQUIRED_MODULES = (
     "main_sell", "main",
@@ -43,10 +47,11 @@ CODEC_FILES = (
     "WINDOWS-GCC-LICENSE.txt", "WINDOWS-MINGW-LICENSE.txt",
 )
 MANIFEST_FILES = {"app-source.js", "playback-device.js", "playback-signature.js", "request-signal.js",
-                  "mobile-playback-v5.js", "playback-signature-v5.js",
+                  "mobile-playback-v5.js", "playback-signature-v5.js", "current-playback.cjs",
+                  "signing-v5-current-envelope.json",
                   "hgm-playback.cjs", "hgm-native-worker.cjs", "hgm-profile.js",
                   "download-quality.js", "sm3.js", "LICENSE", "NOTICE", "worker.cjs",
-                  "sdk-playback.cjs", "sdk_playback_helper.py", *SDK_FILES}
+                  "sdk-playback.cjs", "sdk_playback_helper.py", *SDK_FILES, *CURRENT_SOURCE_FILES}
 PRIVATE_PARTS = {"data", "backups", "logs", "profiles", "profile", "browser-cache",
                  "search-browser-cache", "cookies", ".git", ".hongguo-cache", ".hongguo-state",
                  "source-updates", "__pycache__"}
@@ -77,6 +82,11 @@ phim và tab “Tải phim Hongguo”.
    • Ô tìm tên / thể loại lọc danh sách đang xem. Bấm “Quét trên Hongguo” cạnh
      ô tìm hoặc nhấn Enter để tìm trực tiếp và mở popup kết quả Hongguo.
    • “Trên 80 tập” và “Lượt lưu trên 100” lọc theo số tập và số lượt lưu.
+   • “Chỉ phim mới / có phần mới” giữ phim mới/phần 1 trong ngày/phạm vi đang
+     xem và bộ theo dõi có thêm mùa/tập. Phim mới vẫn hiện sau khi tải hoặc
+     cấp STT; phim tải có STT tự được theo dõi cho các mùa sau. Phần 2, 3, 10…
+     chưa được nhận diện là cập nhật của bộ theo dõi sẽ được ẩn. Bỏ tick để
+     xem lại toàn bộ danh sách.
    • Bảng “Phim mới theo ngày” có “Điểm đề xuất” và “Lưu/phút” cạnh tên phim,
      mặc định xếp điểm từ cao xuống thấp. Bấm tiêu đề cột để đổi thứ tự.
      Điểm đề xuất = tổng lượt lưu chia tuổi phim tính bằng phút tại lần đo.

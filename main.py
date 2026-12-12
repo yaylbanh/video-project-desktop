@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import ExitStack
 import json
 import logging
 from logging.handlers import RotatingFileHandler
@@ -1065,21 +1066,32 @@ def main(*, downloads_enabled: bool = True, sell_mode: bool = False) -> None:
     )
     if "--hongguo-scan" in sys.argv:
         raise SystemExit(run_hongguo_scan(downloads_enabled=downloads_enabled, sell_mode=sell_mode))
-    root = tk.Tk()
-    collector = TkGarbageCollector(root)
-    try:
-        app = ProjectManagerApp(root, downloads_enabled=downloads_enabled, sell_mode=sell_mode)
-        from hongguo_windows import parse_notification_request
-        request = parse_notification_request(sys.argv[1:])
-        if request is not None:
-            open_notification_results(app, request)
-        if downloads_enabled and any(flag in sys.argv for flag in ("--download-url", "--download-search")):
-            root.after(0, lambda: open_download_request(app, sys.argv[1:]))
-        if downloads_enabled and "--resume-downloads" in sys.argv:
-            root.after(0, lambda: resume_download_request(app, sys.argv[1:]))
-        root.mainloop()
-    finally:
-        collector.stop()
+    # Source and portable launches may resolve to the same data directory.
+    # Hold one OS lock before either instance can read or later save the queue.
+    from hongguo_download_state import FileLockBusy, _raw_file_lock
+    with ExitStack() as desktop:
+        try:
+            desktop.enter_context(_raw_file_lock(log_dir / "desktop.lock"))
+        except FileLockBusy:
+            messagebox.showinfo("Ứng dụng đang mở",
+                "Video Project Manager đã mở với thư mục dữ liệu này. "
+                "Hãy dùng cửa sổ đang mở hoặc đóng cửa sổ đó trước khi mở lại.")
+            return
+        root = tk.Tk()
+        collector = TkGarbageCollector(root)
+        try:
+            app = ProjectManagerApp(root, downloads_enabled=downloads_enabled, sell_mode=sell_mode)
+            from hongguo_windows import parse_notification_request
+            request = parse_notification_request(sys.argv[1:])
+            if request is not None:
+                open_notification_results(app, request)
+            if downloads_enabled and any(flag in sys.argv for flag in ("--download-url", "--download-search")):
+                root.after(0, lambda: open_download_request(app, sys.argv[1:]))
+            if downloads_enabled and "--resume-downloads" in sys.argv:
+                root.after(0, lambda: resume_download_request(app, sys.argv[1:]))
+            root.mainloop()
+        finally:
+            collector.stop()
 
 
 def run_hongguo_scan(*, downloads_enabled: bool = True, sell_mode: bool = False) -> int:

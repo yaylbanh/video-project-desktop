@@ -6,6 +6,10 @@ Clone từ GitHub: xem [hướng dẫn chuẩn bị source và runtime](SOURCE_S
 
 ## Tải phim từ danh sách đã quét
 
+Bản sửa **03/12/2026** dùng giao thức một tập và chữ ký hiện tại từ [hongguoTV b993185](https://github.com/N3urda/hongguoTV/commit/b993185f39c53ea99147f11b066e4ef3a7387ce1). Đây là bản sửa cho trường hợp API cũ trả HTTP 200 rỗng dù app chính thức vẫn xem được. Các tập dùng chung một phiên, giữ giới hạn yêu cầu, hỗ trợ dừng và tuân thủ thời gian chờ máy chủ. Chất lượng vẫn ưu tiên 1080p, nếu nguồn không có thì giữ độ phân giải gốc cao nhất được xác nhận; không nâng độ phân giải. Bộ SDK cũ được giữ để kiểm tra cập nhật riêng, không dùng kết quả giao thức mới để đánh dấu một bản SDK lỗi là hợp lệ.
+
+Chỉ một cửa sổ ứng dụng được dùng chung một thư mục dữ liệu. Mở thêm bản nguồn hoặc bản portable sẽ báo dùng cửa sổ đã mở, tránh một bản cũ ghi đè hàng đợi của bản khác khi đóng. Lượt quét theo lịch vẫn hoạt động độc lập.
+
 Trong **Phim mới theo ngày** hoặc **Bảng xếp hạng**, giữ Ctrl/Shift để chọn nhiều phim rồi bấm nút tải dưới ảnh bìa. Tab **Tải phim Hongguo** đọc lại số tập và thêm thẻ cho từng phim để chọn tải toàn bộ hoặc một khoảng tập. Chọn thư mục lưu rồi bấm **Tải phim** trên thẻ. Cũng có thể dán nguyên lời chia sẻ từ app Hongguo hoặc nhập mã phim, rồi bấm **Thêm phim từ link**.
 
 Thẻ tải hiện tốc độ mạng, số luồng và giai đoạn lấy nguồn / tải dữ liệu / kiểm tra video. Thời gian còn lại chỉ hiện khi biết kích thước phần còn lại và có tốc độ đo được. **Tạm dừng phim / Tiếp tục phim** chỉ áp dụng cho một bộ; **Ưu tiên phim** cấp thêm lượt nhưng các bộ khác vẫn được tải. Tạm dừng riêng được lưu qua lần mở app sau. Tìm theo tên/mã và lọc trạng thái ở hàng đợi; **Ẩn phim hoàn tất** giữ lịch sử, không xóa file. Thẻ hoàn tất mặc định thu gọn, có thể mở rộng lại.
@@ -15,6 +19,8 @@ Phim đã có đúng mùa trong thư viện có thêm nút **Tải tập thiếu
 Tên bảng xếp hạng và thể loại có chú thích tiếng Việt. Bộ lọc **Thể loại** chọn nhãn cụ thể; ô tìm chấp nhận cả tiếng Việt có hoặc không dấu, ví dụ `tiên hiệp` / `tien hiep`, đồng thời vẫn tìm được tên Trung gốc.
 
 Trong **Phim mới theo ngày**, bấm **Ẩn thể loại…** để mở bảng **Thể loại không muốn xem**, tick các thể loại cần ẩn rồi bấm **Áp dụng**. Phim có bất kỳ thể loại nào đã tick sẽ bị ẩn trong các danh sách của tab; bỏ tick để hiện lại. Lựa chọn được nhớ qua lần mở app sau, không xóa phim hoặc thay đổi các lượt tải.
+
+Tick **Chỉ phim mới / có phần mới** để hiện phim mới/phần 1 (hoặc tên không ghi phần tiếp theo) trong ngày/phạm vi đang xem, cùng các bộ theo dõi có thêm mùa hoặc tập mới. Phim mới vẫn hiện sau khi tải, cấp STT, gán kênh hoặc theo dõi; trạng thái đã tải không làm mất tính “phim mới”. Phim tải có STT tự được ghi nhận theo dõi cho các mùa sau. Phần 2, 3, 10… chưa được nhận diện là cập nhật của bộ theo dõi sẽ được ẩn, kể cả tên ghi kiểu `3季` hoặc có tên chương phía sau số phần. Bỏ theo dõi chỉ tắt phần cập nhật, không ẩn phim mới/phần 1. Nút kết hợp với bộ lọc ngày, thể loại và BXH; bỏ tick để xem lại toàn bộ, lựa chọn được nhớ khi mở app lại. Danh sách loại trừ vẫn hiện đầy đủ để có thể bỏ loại trừ.
 
 **Tìm phim để tải** tìm theo tên trực tiếp trên nguồn app Hongguo, kể cả phim chưa xuất hiện trong danh sách quét ké. Kết quả có ảnh bìa bên cạnh tên, số tập và loại phim; giữ Ctrl để chọn nhiều bộ. Không cần mở HG để tìm.
 

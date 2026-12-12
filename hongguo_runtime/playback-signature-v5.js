@@ -38,6 +38,7 @@ function varint(value) {
 }
 function proto(fields) {
   return Buffer.concat(fields.map(([tag, value, type]) => {
+    if (type === 'float') { const data=Buffer.alloc(4); data.writeFloatLE(value); return Buffer.concat([varint((BigInt(tag)<<3n)|5n),data]); }
     if (type === 'sint') {
       const n = BigInt(value);
       return Buffer.concat([varint(BigInt(tag) << 3n), varint(n < 0n ? -n * 2n - 1n : n * 2n)]);
@@ -182,6 +183,7 @@ function xmxor(data, key) {
   return encoded;
 }
 function medusaV5(url, body, timestamp, identity, options = {}) {
+  if (options.currentAppProtocol === true) return medusaCurrentV5(url, body, timestamp, identity, options);
   const query=sm3(Buffer.from(url.substring(url.indexOf('?')+1))), f13=hashF13V5(query, body==null?Buffer.alloc(16):md5(body), timestamp);
   const flags=Buffer.alloc(8), version=identity.version_name;
   const nonceText=options.processNonce ?? PROCESS_NONCE, processStarted=options.processStarted ?? PROCESS_STARTED;
@@ -193,6 +195,41 @@ function medusaV5(url, body, timestamp, identity, options = {}) {
     [7,version],[8,'v04.10.03-ml-android'],[9,0x040a0300,'sint'],[10,flags],[12,timestamp,'sint'],[13,f13],
     [14,query.subarray(0,6)],[15,proto([[1,1,'sint'],[2,1,'sint'],[3,1,'sint'],[5,1,'sint']])],
     [17,timestamp,'sint'],[20,'none'],[21,377,'sint'],[23,env],
+    [24,'{"cmr":16777216,"cmr2":16777216,"un_h":11,"vpn":0,"kd":0,"dyn":"","do":1,"tk":true}']]);
+  const nonce=rand(options), hash=sm3(Buffer.concat([SIGN_KEY,le32(nonce),SIGN_KEY])), high=(nonce>>>16)&255;
+  const seed=le32(~(((high<<11)|(nonce>>>24))^(high>>>5)^high));
+  const transformed=Buffer.concat([flags,xmxor(message,hash)]).reverse();
+  for(let i=0;i<transformed.length;i++) transformed[i]^=seed[(~i)&3];
+  const check=0x18000001|((query[0]&63)<<14)|((f13[0]&63)<<8);
+  const packed=Buffer.concat([Buffer.from([0xca]),le32(rand(options)),le32(check),transformed,Buffer.from([nonce>>>16,nonce>>>24])]);
+  const encrypted=encryptCarrierV5(packed,md5(SIGN_KEY.subarray(0,16)),md5(SIGN_KEY.subarray(16,32)),timestamp);
+  const prefix=xor(Buffer.concat([le32(5),MAGIC]),le32(timestamp));
+  return Buffer.concat([prefix,Buffer.from([nonce,nonce>>>8,0,1]),encrypted]).toString('base64');
+}
+// Current 74732 envelope ported from N3urda/hongguoTV b993185f39c53ea99147f11b066e4ef3a7387ce1.
+// Opt in explicitly; the earlier protocol and its fixtures remain unchanged.
+function medusaCurrentV5(url, body, timestamp, identity, options = {}) {
+  const query=sm3(Buffer.from(url.substring(url.indexOf('?')+1))), f13=hashF13V5(query, body==null?Buffer.alloc(16):md5(body), timestamp);
+  const flags=Buffer.alloc(8), version=identity.version_name;
+  const nonceText=options.processNonce ?? PROCESS_NONCE, processStarted=options.processStarted ?? PROCESS_STARTED;
+  const deviceToken=nonceText.length===25&&nonceText.startsWith('A')?nonceText:'A'+(nonceText+'AAAAAAAAAAAAAAAAAAAAAAAA').slice(0,24);
+  const brand=identity.device_brand||'HONOR',type=identity.device_type;
+  const random=options.random||Math.random;
+  const envLaunch=Math.floor(random()*21)+100,envPid=Math.floor(random()*2000)+10001;
+  const deviceInfo=proto([[1,1,'sint'],[2,2,'sint'],[3,'8662'],[4,identity.device_id],[5,deviceToken],
+    [6,'!noperm!'],[7,-888888,'sint'],[8,-888888,'sint'],[9,3,'sint'],[10,-888888,'sint'],
+    [11,'!notset!'],[12,'Asia/Shanghai,8'],[13,'zh_CN'],[14,4,'sint'],
+    [16,0,'float'],[17,0,'float'],[18,0,'float'],[19,0,'float'],[20,0,'float'],[21,0,'float'],
+    [22,identity.os_version],[23,41,'sint'],[24,36,'sint'],[25,processStarted,'sint'],
+    [26,processStarted,'sint'],[27,processStarted,'sint'],[28,options.nowMs??Date.now(),'sint'],
+    [29,-1,'sint'],[30,type],[31,brand],[32,type],[33,type],[34,brand],[35,brand],[36,brand],[38,31,'sint']]);
+  const env=proto([[1,envLaunch,'sint'],[2,247235599,'sint'],[3,247235596,'sint'],[5,7,'sint'],
+    [6,'v04.10.03.04-bugfix'],[7,envPid,'sint'],[8,identity.channel],[12,deviceInfo],
+    [13,proto([[1,timestamp,'sint'],[2,-2,'sint'],[4,200,'sint']])],[14,version]]);
+  const message=proto([[1,MAGIC],[2,5,'sint'],[3,rand(options),'sint'],[4,'8662'],[5,identity.device_id],[6,LICENSE],
+    [7,version],[8,'v04.10.03-ml-android'],[9,0x040a0300,'sint'],[10,flags],[12,timestamp,'sint'],[13,f13],
+    [14,query.subarray(0,6)],[15,proto([[1,305,'sint'],[2,4,'sint'],[3,694367,'sint'],[5,1621072674,'sint']])],
+    [16,deviceToken],[17,timestamp,'sint'],[20,'none'],[21,369,'sint'],[23,env],
     [24,'{"cmr":16777216,"cmr2":16777216,"un_h":11,"vpn":0,"kd":0,"dyn":"","do":1,"tk":true}']]);
   const nonce=rand(options), hash=sm3(Buffer.concat([SIGN_KEY,le32(nonce),SIGN_KEY])), high=(nonce>>>16)&255;
   const seed=le32(~(((high<<11)|(nonce>>>24))^(high>>>5)^high));

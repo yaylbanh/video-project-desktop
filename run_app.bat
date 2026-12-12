@@ -1,3 +1,3 @@
 @echo off
-cd /d E:\Download\video-project-desktop
+cd /d "%~dp0"
 python main.py

@@ -322,7 +322,8 @@ def _run_offline(runtime, cancel=None):
 
 def _probe(runtime, video_id, cancel=None):
     from hongguo_download_source import PlaybackClient
-    client = PlaybackClient(runtime_override=runtime)
+    # Test the SDK being updated, never qualify it using another provider.
+    client = PlaybackClient(runtime_override=runtime, provider="sdk")
     finished = threading.Event()
     def watch():
         while not finished.wait(.1):

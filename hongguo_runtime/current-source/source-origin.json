@@ -1,0 +1,32 @@
+[
+  {
+    "source": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/Signer.kt",
+    "path": "Signer.kt",
+    "sha256": "abd732dfc840adfe7cec5be2a72817100197499bb68f2ad062d3559d5591464e"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/V5Constants.kt",
+    "path": "V5Constants.kt",
+    "sha256": "8c35363fbd650f9243868d16ab0c2ca732d09dd99fc8e1b56b29b4264e4ef1ed"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/MobilePlayback.kt",
+    "path": "MobilePlayback.kt",
+    "sha256": "4b93faa330c9c8bd50b8eab182dacae0322dabf9685b0dbab2adf9cdca5eba48"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/DeviceRegister.kt",
+    "path": "DeviceRegister.kt",
+    "sha256": "ceb337ab49be701f30890568e6579a73fa3707e958291ecd6b07f74c1fea8a36"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/kotlin-tv/SIGNING_V5.md",
+    "path": "SIGNING_V5.md",
+    "sha256": "a7942067c792fde1f67394e41d71f91a163b23f0fe3b9f89a80664931d40aeab"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/LICENSE",
+    "path": "LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  }
+]

@@ -27,6 +27,7 @@ from hongguo_channel_ui import edit_movie_channel
 from hongguo_daily import CONTENT_LABELS, DEFAULT_TYPES, DailyStore
 from hongguo_hot_ui import COVER_SIZE, format_count, parse_day
 from hongguo_labels import genre_labels, rank_label, normalize_genre_search
+from hongguo_watch import has_later_season_marker
 
 MODE_DAY = "Phim mới theo ngày"
 LEGACY_MODE_SEASONS = "🆕 Mùa mới của bộ đang làm"
@@ -36,7 +37,7 @@ MODE_RANK = "🏆 Bảng xếp hạng"
 MODE_RECOMMENDATIONS = "Đề xuất nên làm"
 MODES = (MODE_DAY, MODE_SEASONS, MODE_RANK, MODE_RECOMMENDATIONS)
 COLUMNS = (
-    ("rank", "Hạng", 60), ("time", "Giờ lên", 105), ("serial", "STT", 100),
+    ("rank", "Hạng", 110), ("time", "Giờ lên", 105), ("serial", "STT", 100),
     ("title", "Tên phim", 330), ("remark", "Remark", 195),
     ("channel", "Kênh", 105), ("kind", "Loại", 85),
     ("tags", "Thể loại", 285), ("episodes", "Tập", 50), ("score", "Điểm Hongguo", 105), ("plays", "Xem (nguồn app)", 135),
@@ -46,7 +47,7 @@ DAY_DISPLAY = tuple(column[0] for column in COLUMNS[:4]) + ("recommendation", "d
 RECOMMENDATION_COLUMNS = (("recommendation", "Điểm đề xuất", 125), ("growth", "Lưu/phút", 105),
                           ("age", "Tuổi lúc đo", 160),
                           ("reason", "Lý do", 270), ("delta", "Δ Điểm", 105))
-RECOMMENDATION_DISPLAY = ("serial", "title", "age", "recommendation", "delta", "growth", "reason", "episodes", "collects", "likes",
+RECOMMENDATION_DISPLAY = ("serial", "title", "rank", "age", "recommendation", "delta", "growth", "reason", "episodes", "collects", "likes",
                           "remark", "channel", "time", "kind", "tags", "score", "plays", "note")
 RANGES = {"1 ngày": 1, "3 ngày": 3, "7 ngày": 7, "14 ngày": 14}
 AUTO_MINUTES = 30
@@ -229,6 +230,13 @@ def update_kind(row: dict) -> str:
     return row.get("update_kind") or ("new_season" if row.get("new_season") or row.get("tracking_new_season") else "")
 
 
+def matches_new_or_updated(row: dict) -> bool:
+    """Release scope defines newness; downloading a first season never hides it."""
+    if update_kind(row):
+        return True
+    return (row.get("season") or 1) <= 1 and not has_later_season_marker(row.get("title") or "")
+
+
 def tracking_channels_text(row: dict) -> str:
     return ", ".join(dict.fromkeys(channel.strip() for channel in row.get("tracking_channels", ())
                                   if isinstance(channel, str) and channel.strip()))
@@ -261,6 +269,8 @@ def local_note(row: dict) -> str:
         notes.append(("✓ Đã xem · " if row.get("seen") else "🆕 ") + season_update_note(row))
     elif row.get("on_local"):
         notes.append("Đã có trên máy")
+    if row.get("rank_badges"):
+        notes.append("🔥 BXH: " + rank_badges_text(row))
     if row.get("badge"):
         notes.append(row["badge"])
     if row.get("source") == SOURCE_APP and row.get("width") is None and row.get("height") is None:
@@ -268,14 +278,36 @@ def local_note(row: dict) -> str:
     return " · ".join(notes)
 
 
-def rank_text(row: dict) -> str:
-    change = row.get("rank_change")
-    position = str(row.get("position") or "—")
+def _rank_move(change) -> str:
     if change == "new":
-        return f"{position} ✦"
+        return " ✦"
     if isinstance(change, int) and change:
-        return f"{position} {'▲' if change > 0 else '▼'}{abs(change)}"
-    return position
+        return f" {'▲' if change > 0 else '▼'}{abs(change)}"
+    return ""
+
+
+def rank_text(row: dict) -> str:
+    badges = row.get("rank_badges")
+    if badges:
+        # Outside the ranking view: best current position and its board.
+        best = badges[0]
+        more = f" +{len(badges) - 1}" if len(badges) > 1 else ""
+        return f"🔥{best['position']} {best['board'].removesuffix('榜')}{_rank_move(best.get('change'))}{more}"
+    return str(row.get("position") or "—") + _rank_move(row.get("rank_change"))
+
+
+def rank_badges_text(row: dict) -> str:
+    """Every board the film is currently on, e.g. 'Top 3 热播榜 (Thịnh hành) ▲2'."""
+    return " · ".join(f"Top {item['position']} {rank_label(item['label'])}{_rank_move(item.get('change'))}"
+                      for item in row.get("rank_badges") or ())
+
+
+def attach_rank_badges(rows, badges) -> None:
+    for row in rows:
+        items = badges.get(str(row.get("series_id")))
+        row["rank_badges"] = items or []
+        if items:
+            row["position"], row["rank_change"] = items[0]["position"], items[0].get("change")
 
 
 class HongguoDailyPanel(ttk.Frame):
@@ -305,6 +337,8 @@ class HongguoDailyPanel(ttk.Frame):
         self.excluded_genres = _genre_keys(saved.get("excluded_genres", ()))
         self.over_80_episodes_var = tk.BooleanVar(value=saved.get("over_80_episodes") is True)
         self.over_100_collects_var = tk.BooleanVar(value=saved.get("over_100_collects") is True)
+        self.only_ranked_var = tk.BooleanVar(value=saved.get("only_ranked") is True)
+        self.only_new_or_updated_var = tk.BooleanVar(value=saved.get("only_new_or_updated") is True)
         self._genre_dialog = None
         self.excluded_genres_var = tk.StringVar()
         self.excluded_var = tk.BooleanVar(value=False)
@@ -450,6 +484,14 @@ class HongguoDailyPanel(ttk.Frame):
             self.filter_options, text="Lượt lưu trên 100", variable=self.over_100_collects_var,
             command=self._save_and_refresh)
         self.over_100_collects_check.pack(side="left", padx=(16, 0))
+        self.only_ranked_check = ttk.Checkbutton(
+            self.filter_options, text="🔥 Chỉ phim đang nằm BXH", variable=self.only_ranked_var,
+            command=self._save_and_refresh)
+        self.only_ranked_check.pack(side="left", padx=(16, 0))
+        self.only_new_or_updated_check = ttk.Checkbutton(
+            self.filter_options, text="Chỉ phim mới / có phần mới",
+            variable=self.only_new_or_updated_var, command=self._save_and_refresh)
+        self.only_new_or_updated_check.pack(side="left", padx=(16, 0))
         self.type_box = ttk.Frame(self.filter_options, style="Panel.TFrame")
         self.type_box.pack(side="right")
         for key, label in CONTENT_LABELS.items():
@@ -505,6 +547,7 @@ class HongguoDailyPanel(ttk.Frame):
                              anchor="w" if key in {"title", "remark", "channel", "tags", "kind", "note",
                                                     "recommendation", "delta", "growth", "age", "reason"} else "center")
         self.tree.tag_configure("new_season", background="#fff1b8")
+        self.tree.tag_configure("ranked", background="#ffe8dc")
         scroll = ttk.Scrollbar(table, orient="vertical", command=self.tree.yview)
         self.horizontal_scroll = ttk.Scrollbar(table, orient="horizontal", command=self.tree.xview)
         self.tree.configure(yscrollcommand=lambda *args: self._delta_scroll(scroll, *args),
@@ -641,7 +684,9 @@ class HongguoDailyPanel(ttk.Frame):
                                    "mode": self.mode_var.get(), "rank": self._rank_key(), "scan_source": self.scan_source,
                                    "genre": self._genre_key(), "excluded_genres": list(self.excluded_genres),
                                    "over_80_episodes": self.over_80_episodes_var.get(),
-                                   "over_100_collects": self.over_100_collects_var.get()})
+                                   "over_100_collects": self.over_100_collects_var.get(),
+                                   "only_ranked": self.only_ranked_var.get(),
+                                   "only_new_or_updated": self.only_new_or_updated_var.get()})
 
     def _save_and_refresh(self) -> None:
         self._save_ui()
@@ -722,6 +767,8 @@ class HongguoDailyPanel(ttk.Frame):
             "query": self.query_var.get(), "genre": self._saved_genre or self._genre_key(),
             "excluded_genres": tuple(self.excluded_genres), "over_80": self.over_80_episodes_var.get(),
             "over_100": self.over_100_collects_var.get(), "show_seen": self.show_seen_var.get(),
+            "only_ranked": self.only_ranked_var.get(),
+            "only_new_or_updated": self.only_new_or_updated_var.get(),
             "day": self._day(), "range": self.range_var.get(), "rank_key": self._rank_key(),
             "boards": list(self.boards), "source": self.scan_source,
             "channels": dict(self._channels), "marks": deepcopy(self._download_marks),
@@ -819,6 +866,19 @@ class HongguoDailyPanel(ttk.Frame):
             if fresh:
                 head += f" 🆕 Có {fresh} phim theo dõi có cập nhật (tô vàng)."
             head += " Điểm đề xuất dựa trên số đo 48 giờ đầu; chọn phim để xem công thức và dữ liệu."
+        if request.get("only_new_or_updated") and not excluded:
+            total = len(rows)
+            rows = [row for row in rows if matches_new_or_updated(row)]
+            head += (f" Phim mới / phần 1 (kể cả đã tải) và bộ theo dõi có cập nhật: {len(rows)} phim; "
+                     f"ẩn {total - len(rows)} phim không khớp.")
+        if mode != MODE_RANK and not excluded:
+            attach_rank_badges(rows, store.rank_badges([row["series_id"] for row in rows]))
+            ranked = sum(1 for row in rows if row["rank_badges"])
+            if request.get("only_ranked"):
+                rows = [row for row in rows if row["rank_badges"]]
+                head += f" 🔥 Đang lọc phim nằm BXH (Top 50 các bảng đã đọc trong 36 giờ): {ranked} phim."
+            elif ranked:
+                head += f" 🔥 {ranked} phim đang nằm BXH (tô cam)."
         genres = store.genre_options()
         counts = store.excluded_counts()
         scan = store.get_meta("app_status" if request["source"] == SOURCE_APP else "hg_status", {}) or {}
@@ -905,7 +965,8 @@ class HongguoDailyPanel(ttk.Frame):
         existing = set(previous)
         for key, row in records.items():
             values = self._values(row)
-            tags = ("new_season",) if update_kind(row) and not row.get("seen") else ()
+            tags = (("new_season",) if update_kind(row) and not row.get("seen")
+                    else ("ranked",) if row.get("rank_badges") else ())
             display = (values, tags)
             if key not in existing:
                 self.tree.insert("", "end", iid=key, values=values, tags=tags)
@@ -1432,13 +1493,21 @@ class HongguoDailyPanel(ttk.Frame):
                 raise InterruptedError("Đã dừng quét.")
             self._events.put(("progress", text))
         ranks = []
-        if not automatic and (self.mode_var.get() == MODE_RANK or refresh_rank_stats is True):
+        rank_scan = not automatic and (self.mode_var.get() == MODE_RANK or refresh_rank_stats is True)
+        if rank_scan:
             boards = [self._rank_key()] if self.mode_var.get() == MODE_RANK else list(self.boards)
             ranks = boards if force_ranks or self.store.ranks_due(boards) else []
+        else:
+            # Ordinary scans also re-read the selected boards (at most every
+            # few hours) so each film shows whether it is on a ranking now.
+            boards = [key for key in self.boards if selected != SOURCE_APP or key in app_source.SUPPORTED_RANKS]
+            ranks = boards if boards and self.store.ranks_due(boards) else []
         scope_text = (SCAN_SCOPE if scan_start == scan_day == calendar_day else
                       f"phim từ {scan_start:%d/%m/%Y} đến {scan_day:%d/%m/%Y} · theo bộ lọc đang chọn")
-        if ranks:
+        if ranks and rank_scan:
             scope_text = f"Top 50 của {len(ranks)} bảng đã chọn · theo bộ lọc đang chọn"
+        elif ranks:
+            scope_text += f" · kèm Top 50 của {len(ranks)} bảng xếp hạng"
         if selected == SOURCE_APP:
             self.progress_var.set(f"Đang đọc từ ứng dụng Hongguo: {scope_text}…")
         excluded_genres = tuple(self.excluded_genres)
@@ -1781,6 +1850,8 @@ class HongguoDailyPanel(ttk.Frame):
                 if row.get("movie_serial") else "STT: chưa được cấp",
                 f"STT theo dõi đã nhập: {row['tracking_serial_input']}" if row.get("tracking_serial_input") else "",
                 "Thông báo cập nhật: đã tắt cho cả bộ." if row.get("season_following", True) is False else "",
+                ("🔥 Đang nằm BXH: " + rank_badges_text(row)) if row.get("rank_badges") else
+                ("Chưa nằm Top 50 bảng xếp hạng nào đã đọc gần đây." if "rank_badges" in row else ""),
                 f"Số tập: {row['episode_count'] or '—'}",
                 "Điểm Hongguo: " + ("—" if row.get("score") is None else f"{row['score']:.1f}".replace(".", ",")),
                 f"Lượt thích: {format_count(row.get('likes'))}",

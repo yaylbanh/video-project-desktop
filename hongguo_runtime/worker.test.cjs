@@ -3,6 +3,25 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const worker = require('./worker.cjs');
 
+test('SDK update probes use only the explicit SDK provider', async () => {
+  const calls=[];
+  const make=name=>()=>({
+    fetch:async(vid)=>{calls.push(name);return {vid};},
+    fetchMany:async()=>{calls.push(name);return {};},
+    close:async()=>calls.push('close-'+name),
+  });
+  const resolver=worker.createPlaybackResolver({},make('current'),make('sdk'));
+  await resolver.fetch('123456789',{provider:'sdk'});
+  assert.deepEqual(calls,['sdk']);
+  await resolver.fetchMany(['123456789'],{});
+  assert.deepEqual(calls,['sdk','current']);
+  await resolver.close();
+  assert.deepEqual(calls.slice(2).sort(),['close-current','close-sdk']);
+  assert.equal(worker.validateRequest({id:1,video_id:'123456789'}).provider,'current');
+  assert.equal(worker.validateRequest({id:1,video_id:'123456789',provider:'sdk'}).provider,'sdk');
+  assert.throws(()=>worker.validateRequest({id:1,video_id:'123456789',provider:'other'}),{code:'INVALID_REQUEST'});
+});
+
 test('installed SDK route owns playback and shares options without a legacy request', async () => {
   let legacyCalls=0, closes=0;
   const seen=[];
@@ -74,6 +93,21 @@ function freshWorker() {
   delete require.cache[require.resolve('./worker.cjs')];
   return require('./worker.cjs');
 }
+
+test('JSON transport retains finite Retry-After for empty200 and HTTP failures', async () => {
+  const original=global.fetch;
+  try {
+    for(const status of [200,429,503]) {
+      const adapter=freshWorker();
+      global.fetch=async()=>new Response('',{status,headers:{'Retry-After':'120'}});
+      const app=adapter.loadModule('./app-source');
+      await assert.rejects(app.requestJson('https://reading.snssdk.com/novel/player/video_model/v1/',
+        {method:'POST',data:'{}'},Date.now()+5000),error=>{
+          assert.equal(error.status,status);assert.equal(error.retryAfterPresent,true);assert.equal(error.retryAfter,120);return true;
+        });
+    }
+  } finally { global.fetch=original; }
+});
 
 test('empty200 Retry-After survives sanitization and blocks all routes until expiry', async () => {
   const originalFetch = global.fetch, originalNow = Date.now;

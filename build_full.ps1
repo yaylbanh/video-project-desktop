@@ -23,8 +23,12 @@ if (-not (Test-Path -LiteralPath (Join-Path $taskRoot 'main_full.py'))) { throw 
 Push-Location -LiteralPath $taskRoot
 try {
     if (-not $SkipTests) {
-        & python -m unittest test_tk_gc test_sell_release test_full_entry test_main_modes test_hongguo_download_limit test_hongguo_download_integration test_hongguo_daily_following test_hongguo_season_tracking
+        & python -m unittest test_tk_gc test_sell_release test_full_entry test_hongguo_download_limit test_hongguo_download_integration test_hongguo_daily_following test_hongguo_season_tracking
         if ($LASTEXITCODE -ne 0) { throw 'Kiem thu Full that bai; dung build.' }
+        # Edition fixtures create Tk roots directly; isolate their finalizers
+        # from download workers in other test modules, as in the app process.
+        & python -m unittest test_main_modes
+        if ($LASTEXITCODE -ne 0) { throw 'Kiem thu giao dien Full that bai; dung build.' }
     }
     & python sell_release.py prepare-runtime (Join-Path $taskRoot 'hongguo_runtime') $runtimeStage
     if ($LASTEXITCODE -ne 0) { throw 'Kiem tra runtime that bai.' }

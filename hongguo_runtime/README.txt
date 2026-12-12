@@ -1,5 +1,13 @@
 Hongguo playback runtime
 
+2026-12-03: normal playback uses current-playback.cjs, the current single-model
+protocol and opt-in current envelope ported from hongguoTV b993185f39c53ea99147f11b066e4ef3a7387ce1.
+Pinned corresponding source and license are in current-source. Existing media
+validation still enforces exact episode, advertised resolution and playable MP4.
+The worker's explicit provider="sdk" is reserved for SDK update probes; it cannot
+silently qualify an SDK update via the current provider. Earlier route descriptions
+below document the retained integrations, not the default provider.
+
 Vendored source: https://github.com/jackotom/hongguo-drama
 Retrieved 2026-11-10 from main. Exact per-file source URL and SHA-256 are
 recorded in source-manifest.json. Local app-source.js changes are documented

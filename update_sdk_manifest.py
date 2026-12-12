@@ -4,8 +4,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "hongguo_runtime"
-PREFIXES = ("sdk_helper/", "sdk_vendor/", "sdk_assets/", "sdk_licenses/")
-OWNED = {"sdk-playback.cjs", "sdk_playback_helper.py", "worker.cjs", "NOTICE"}
+PREFIXES = ("sdk_helper/", "sdk_vendor/", "sdk_assets/", "sdk_licenses/", "current-source/")
+OWNED = {"sdk-playback.cjs", "sdk_playback_helper.py", "worker.cjs", "NOTICE",
+         "current-playback.cjs", "playback-signature-v5.js", "signing-v5-current-envelope.json", "app-source.js"}
 manifest = ROOT / "source-manifest.json"
 records = json.loads(manifest.read_text(encoding="utf-8-sig"))
 existing = {record["file"]: record for record in records}

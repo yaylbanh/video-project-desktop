@@ -150,12 +150,25 @@ function loadSdkPlayback(app) {
   return require('./sdk-playback.cjs').createSdkPlayback({parseModelResponse: app.resolveAppModel});
 }
 
-function createPlaybackResolver(app, primaryFactory = loadSdkPlayback) {
-  const primary = primaryFactory(app);
+function loadCurrentPlayback(app) {
+  const filename = 'current-playback.cjs';
+  const source = fs.readFileSync(path.join(__dirname, filename));
+  if (crypto.createHash('sha256').update(source).digest('hex') !== fingerprints.get(filename)) throw failure('SOURCE_INTEGRITY');
+  return require('./current-playback.cjs').createCurrentPlayback({
+    requestJson: app.requestJson, parseModelResponse: app.resolveAppModel,
+    registerDevice: loadModule('./playback-device').registerPlaybackDevice,
+    signer: loadModule('./playback-signature-v5').signPlaybackV5,
+  });
+}
+
+function createPlaybackResolver(app, primaryFactory = loadCurrentPlayback, sdkFactory = loadSdkPlayback) {
+  let primary, sdk;
+  const selected = options => options?.provider === 'sdk'
+    ? (sdk ||= sdkFactory(app)) : (primary ||= primaryFactory(app));
   return {
-    fetch: (vid, options) => primary.fetch(vid, options),
-    fetchMany: (vids, options) => primary.fetchMany(vids, options),
-    close: () => primary.close(),
+    fetch: (vid, options) => selected(options).fetch(vid, options),
+    fetchMany: (vids, options) => selected(options).fetchMany(vids, options),
+    close: async () => { await Promise.all([primary?.close(), sdk?.close()]); },
   };
 }
 
@@ -168,8 +181,9 @@ function validateRequest(value) {
   if ((batch && Object.hasOwn(value,'video_id')) || !Array.isArray(videos) || videos.length < 1 || videos.length > 10 ||
       new Set(videos).size !== videos.length || videos.some(vid => typeof vid !== 'string' || !/^[1-9]\d{0,29}$/.test(vid))) throw failure('INVALID_REQUEST');
   if (!['auto', 'prefer1080', '720p', '1080p'].includes(value.quality ?? 'auto')) throw failure('INVALID_REQUEST');
+  if (!['current', 'sdk'].includes(value.provider ?? 'current')) throw failure('INVALID_REQUEST');
   if (value.timeout_ms !== undefined && (!Number.isInteger(value.timeout_ms) || value.timeout_ms < 1000 || value.timeout_ms > 120000)) throw failure('INVALID_REQUEST');
-  return {id, ...(batch ? {video_ids:videos.slice()} : {video_id:value.video_id}), quality: value.quality ?? 'auto', timeout_ms: value.timeout_ms ?? 45000};
+  return {id, ...(batch ? {video_ids:videos.slice()} : {video_id:value.video_id}), quality: value.quality ?? 'auto', provider:value.provider ?? 'current', timeout_ms: value.timeout_ms ?? 45000};
 }
 
 const ERROR_MESSAGES = {
@@ -245,7 +259,7 @@ function startWorker() {
       const timer = setTimeout(() => controller.abort(Object.assign(new Error('Timeout'), {name:'TimeoutError'})), item.timeout_ms);
       try {
         resolver ||= createPlaybackResolver(loadModule('./app-source'));
-        const options = {quality:item.quality, signal:controller.signal, timeout_ms:item.timeout_ms};
+        const options = {quality:item.quality, provider:item.provider, signal:controller.signal, timeout_ms:item.timeout_ms};
         const media = item.video_ids ? await resolver.fetchMany(item.video_ids, options) : await resolver.fetch(item.video_id, options);
         if (controller.signal.aborted) throw Object.assign(failure('ETIMEDOUT'), {
           workerFatal: Boolean(item.video_ids && Object.values(media).some(value => value?.error?.workerFatal === true)),

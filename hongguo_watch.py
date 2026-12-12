@@ -13,7 +13,8 @@ import unicodedata
 
 HAN = r"\u3400-\u4dbf\u4e00-\u9fff"
 _NUMBER = r"[0-9零〇一二两三四五六七八九十百]+"
-_SEASON = re.compile(r"(?:[（(【\[]\s*)?第\s*(" + _NUMBER + r")\s*季\s*(?:[）)】\]]\s*)?$")
+_SEASON_MARKER = re.compile(r"(?:第\s*|(?=[0-9]))(" + _NUMBER + r")\s*季")
+_SEASON = re.compile(r"(?:[（(【\[]\s*)?" + _SEASON_MARKER.pattern + r"\s*(?:[）)】\]]\s*)?$")
 _EDITORIAL = re.compile(r"^(?:en|es|pt|pt-br|brazil|brasil|english|spanish|portuguese|co\s+dai|cổ\s+đại|全集|完整版|完结|完)$", re.I)
 
 
@@ -76,6 +77,12 @@ def parse_title(title: str, *, folder: bool = False) -> dict:
     base, season = _season_parts(cleaned)
     return {"title": cleaned, "base_title": normalize_title(base), "season": season,
             "normalized_title": normalize_title(cleaned), "season_evidence": "explicit" if season else None}
+
+
+def has_later_season_marker(title: str) -> bool:
+    """Recognize sequel labels without claiming a family match for named arcs."""
+    return any((_integer(match.group(1)) or 1) > 1
+               for match in _SEASON_MARKER.finditer(_clean_title(title)))
 
 
 def _substantial(base: str) -> bool:

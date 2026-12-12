@@ -361,7 +361,11 @@ async function requestJson(url, options, deadline, signal) {
             url = checkedUrl(new URL(response.headers.location, url).href, ['fqnovel.com', 'snssdk.com']);
             continue;
         }
-        if (response.status !== 200) throw Object.assign(new Error(`App 片源请求失败（HTTP ${response.status}）`), { status: response.status });
+        const retryHeader = String(response.headers?.['retry-after'] || '').trim();
+        const retryValue = /^\d+$/.test(retryHeader) ? Number(retryHeader) : (Date.parse(retryHeader) - Date.now()) / 1000;
+        const retryAfter = Number.isFinite(retryValue) && retryValue > 0 ? Math.min(31 * 86400, Math.ceil(retryValue)) : 0;
+        const retryDetails = retryHeader ? {retryAfterPresent:true, ...(retryAfter ? {retryAfter} : {})} : {};
+        if (response.status !== 200) throw Object.assign(new Error(`App 片源请求失败（HTTP ${response.status}）`), { status: response.status, ...retryDetails });
         const raw = typeof response.data === 'string' ? response.data : '';
         if (!raw.trim()) {
             throw Object.assign(new Error('App 接口返回空响应（HTTP 200），原因尚未确认'), {
@@ -369,6 +373,7 @@ async function requestJson(url, options, deadline, signal) {
                 status: response.status,
                 // A provider-directed wait must not enable the alternate route.
                 retryAfterPresent: Boolean(String(response.headers?.['retry-after'] || '').trim()),
+                ...retryDetails,
             });
         }
         const normalized = preserveFields?.length ? preserveLargeJsonIntegers(raw, preserveFields) : raw;

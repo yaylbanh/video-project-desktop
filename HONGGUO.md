@@ -68,6 +68,8 @@ Tab có hai nguồn: **ứng dụng Hongguo** và **app HG** (HG短剧助手). C
 
 **Xem:** chọn **Phim mới theo ngày** (◀ ▶, Hôm nay, khoảng 1–14 ngày, nút đếm 7 ngày), **🆕 Mùa mới của bộ đang làm** (mọi ngày) hoặc **🏆 Bảng xếp hạng** (cột Hạng có ▲▼ so với ngày trước, ✦ mới vào bảng). Mùa mới được tô vàng, cột **Ghi chú** ghi "🆕 Mùa mới · máy đang có mùa N" hoặc "Đã có trên máy" và nhãn 新剧. Sau mỗi lượt quét, dòng tiến độ liệt kê mùa mới vừa phát hiện. Ghép bộ theo tên gốc bỏ "第N季"; folder không ghi mùa được tính là mùa 1.
 
+**🔥 Phim đang nằm BXH:** ở chế độ Phim mới theo ngày, Đề xuất nên làm và Phim theo dõi, cột **Hạng** ghi vị trí tốt nhất của phim trên các bảng đã đọc trong 36 giờ gần nhất (vd `🔥3 热播 ▲2 +1`: hạng 3 bảng 热播, tăng 2 bậc so với hôm trước, còn nằm thêm 1 bảng khác). Dòng phim tô cam; cột **Ghi chú** và khung chi tiết liệt kê mọi bảng. Ô **🔥 Chỉ phim đang nằm BXH** chỉ giữ các phim này. Lượt quét thường (kể cả tự quét 30 phút) đọc kèm Top 50 các bảng đã chọn khi bảng cũ hơn 3 giờ; bảng chỉ có Top 50 nên phim chưa vào top sẽ không có cờ.
+
 **Loại trừ:** phim dọc tự vào danh sách loại trừ (không gỡ được). **🚫 Loại trừ phim đã chọn** (phím Delete) loại thêm bằng tay; **Xem danh sách loại trừ** + **↩ Bỏ loại trừ** để gỡ.
 
 Khi HG đổi phiên bản giao diện, phần đọc ké có thể ngừng chạy; tab báo lỗi từng danh sách và giữ dữ liệu đã có.

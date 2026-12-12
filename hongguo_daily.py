@@ -41,6 +41,7 @@ HOST = "hongguoduanju.com"
 CONTENT_LABELS = {"comic-drama": "Hoạt hình", "ai-drama": "Phim AI"}
 DEFAULT_TYPES = ("comic-drama", "ai-drama")
 RANK_REFRESH_HOURS = 3      # rankings change slowly; re-read them at most this often
+RANK_BADGE_MAX_AGE = timedelta(hours=36)  # older board snapshots no longer mark a film as ranked
 FILTER_FACT_TTL = timedelta(hours=2)
 FILTER_FACT_LIMIT = 5000
 _VIDEO_EXTENSIONS = {".mp4", ".mkv", ".mov", ".m4v", ".webm", ".avi", ".ts"}
@@ -1197,3 +1198,51 @@ class DailyStore:
             row["rank_change"] = None if not previous else ("new" if old is None else old - row["position"])
         rows.sort(key=lambda row: row["position"])
         return rows
+
+    def rank_badges(self, series_ids, *, top: int = 50, max_age: timedelta = RANK_BADGE_MAX_AGE,
+                    now: datetime | None = None) -> dict[str, list[dict]]:
+        """Where each film sits on the latest saved snapshot of every board.
+
+        Only boards read within ``max_age`` count, so an old snapshot never
+        marks a film as currently ranked. ``change`` compares with the last
+        snapshot of an earlier local day, like the ranking view: positive means
+        the film climbed, ``"new"`` means it was not on that board before.
+        """
+        wanted = {str(sid) for sid in series_ids or () if sid}
+        if not wanted:
+            return {}
+        now = now or datetime.now(timezone.utc)
+        from hongguo_hg_bridge import RANKS
+        badges: dict[str, list[dict]] = {}
+        with self._connection() as db:
+            keys = [row[0] for row in db.execute("SELECT DISTINCT list_key FROM hg_rank")]
+            for key in keys:
+                snaps = [row[0] for row in db.execute(
+                    "SELECT DISTINCT snapshot_at FROM hg_rank WHERE list_key=? ORDER BY snapshot_at DESC LIMIT 40",
+                    (key,))]
+                latest_at = parse_timestamp(snaps[0]) if snaps else None
+                if latest_at is None or latest_at > now + timedelta(minutes=5) or now - latest_at > max_age:
+                    continue
+                latest = {row["series_id"]: row["position"] for row in db.execute(
+                    "SELECT series_id, position FROM hg_rank WHERE list_key=? AND snapshot_at=? "
+                    "AND position BETWEEN 1 AND ?", (key, snaps[0], top))
+                    if row["series_id"] in wanted}
+                if not latest:
+                    continue
+                latest_day = latest_at.astimezone().date()
+                earlier = next((snap for snap in snaps[1:] if (when := parse_timestamp(snap)) is not None
+                                and when.astimezone().date() < latest_day), None)
+                previous = ({row["series_id"]: row["position"] for row in db.execute(
+                    "SELECT series_id, position FROM hg_rank WHERE list_key=? AND snapshot_at=?", (key, earlier))}
+                    if earlier else {})
+                label = RANKS[key][3] if key in RANKS else key
+                board = label.rpartition(" · ")[2]
+                for sid, position in latest.items():
+                    old = previous.get(sid)
+                    badges.setdefault(sid, []).append({
+                        "list_key": key, "label": label, "board": board, "position": position,
+                        "change": None if not previous else ("new" if old is None else old - position),
+                        "snapshot_at": snaps[0]})
+        for items in badges.values():
+            items.sort(key=lambda item: (item["position"], item["list_key"]))
+        return badges

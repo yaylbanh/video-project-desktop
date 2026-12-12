@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from hongguo_watch import LocalLibrary, match_catalogue, normalize_title, parse_title
+from hongguo_watch import LocalLibrary, match_catalogue, normalize_title, parse_title, has_later_season_marker
 
 
 def local(title, folder="folder", **extra):
@@ -47,6 +47,23 @@ class TitleTests(unittest.TestCase):
         self.assertEqual(parse_title("凡人修仙：我靠小树苗逆仙途第一百零二季")["season"], 102)
         self.assertIsNone(parse_title("系统2024之末日生存")["season"])
         self.assertIsNone(parse_title("觉醒伪神：神明弃我我自为神7")["season"])
+
+    def test_arabic_season_without_ordinal_matches_explicit_family(self):
+        base = "我弃宗当散修你哭瞎眼有何用"
+        for suffix in ("3季", "３季", "（3季）", " 3 季！"):
+            with self.subTest(suffix=suffix):
+                parsed = parse_title(base + suffix)
+                self.assertEqual((parsed["base_title"], parsed["season"]), (normalize_title(base), 3))
+        for title in ("四季恋歌", "恋爱四季", "系统2024之末日生存", "觉醒伪神7"):
+            self.assertIsNone(parse_title(title)["season"])
+            self.assertFalse(has_later_season_marker(title))
+
+    def test_sequel_arc_label_filters_without_inventing_family_identity(self):
+        title = "帝阙歌第二季伊月华篇"
+        self.assertTrue(has_later_season_marker(title))
+        self.assertIsNone(parse_title(title)["season"])
+        self.assertEqual(parse_title(title)["base_title"], normalize_title(title))
+        self.assertFalse(has_later_season_marker("帝阙歌第一季"))
 
     def test_explicit_season_followed_only_by_punctuation_still_matches_its_family(self):
         title = "我转生成了毒液第3季！"

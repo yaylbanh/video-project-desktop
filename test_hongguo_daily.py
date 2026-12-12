@@ -180,6 +180,27 @@ class StoreTests(unittest.TestCase):
                          [("B", 1, 2), ("C", 2, "new"), ("A", 3, -2)])
         self.assertEqual(self.store.rank_rows("ai_new"), [])
 
+    def test_rank_badges_list_every_fresh_board_with_daily_move(self):
+        now = datetime.now(timezone.utc)
+        a, b, c, d = (_sid(now, n) for n in (1, 2, 3, 4))
+        yesterday = now - timedelta(days=1)
+        with mock.patch.object(hongguo_daily, "_now", return_value=yesterday.isoformat(timespec="seconds")):
+            self.store.save_ranks({"comic_series_hot_play": [{"series_id": a}, {"series_id": c}]})
+        self.store.save_ranks({"comic_series_hot_play": [{"series_id": c}, {"series_id": b}, {"series_id": a}],
+                               "comic_series_new_rank": [{"series_id": a}]})
+        old = now - timedelta(days=3)
+        with mock.patch.object(hongguo_daily, "_now", return_value=old.isoformat(timespec="seconds")):
+            self.store.save_ranks({"ai_playlet_hot_play": [{"series_id": d}]})
+        badges = self.store.rank_badges([a, b, d, "999"])
+        self.assertEqual([(x["board"], x["position"], x["change"]) for x in badges[a]],
+                         [("新剧榜", 1, None), ("热播榜", 3, -2)])
+        self.assertEqual([(x["label"], x["position"], x["change"]) for x in badges[b]],
+                         [("Hoạt hình · 热播榜", 2, "new")])
+        # A board not read for days no longer marks a film as ranked.
+        self.assertNotIn(d, badges)
+        self.assertEqual(self.store.rank_badges([]), {})
+        self.assertEqual(self.store.rank_badges([a], top=0), {})
+
     def test_premiere_cache_validates_dates_and_does_not_scan_or_add_library_rows(self):
         now = datetime.now(timezone.utc)
         existing = _sid(now, 1)

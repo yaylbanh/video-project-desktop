@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from hongguo_daily_ui import HongguoDailyPanel
+from hongguo_daily_ui import HongguoDailyPanel, MODE_DAY, attach_rank_badges
 from test_hongguo_recommendations_ui import recommendation, wait_daily_view
 
 
@@ -74,6 +74,49 @@ class DailyRenderTests(unittest.TestCase):
         self.assertEqual(self.tree.selection(), keys[1:3])
         self.assertEqual(self.tree.focus(), keys[2])
         self.assertEqual(selected_events, [])
+
+    def test_ranked_films_show_board_position_note_and_highlight(self):
+        rows = self.rows(2)
+        hot, plain = (row["series_id"] for row in rows)
+        attach_rank_badges(rows, {hot: [
+            {"list_key": "comic_series_hot_play", "label": "Hoạt hình · 热播榜", "board": "热播榜",
+             "position": 3, "change": 2},
+            {"list_key": "comic_series_new_rank", "label": "Hoạt hình · 新剧榜", "board": "新剧榜",
+             "position": 12, "change": "new"}]})
+        self.panel._sync_rows(rows)
+        self.assertEqual(self.tree.set(hot, "rank"), "🔥3 热播 ▲2 +1")
+        self.assertIn("🔥 BXH: Top 3 Hoạt hình · 热播榜 (Thịnh hành) ▲2 · Top 12 Hoạt hình · 新剧榜 (Phim mới) ✦",
+                      self.tree.set(hot, "note"))
+        self.assertEqual(self.tree.item(hot, "tags"), ("ranked",))
+        self.assertEqual(self.tree.set(plain, "rank"), "")
+        self.assertEqual(tuple(self.tree.item(plain, "tags")), ())
+        self.assertEqual(rows[0]["position"], 3)
+        self.assertEqual(rows[1]["rank_badges"], [])
+
+    def test_only_ranked_filter_keeps_films_on_a_board(self):
+        rows = self.rows(3)
+        hot = rows[1]["series_id"]
+        badge = {"list_key": "ai_playlet_hot_play", "label": "Phim AI · 热播榜", "board": "热播榜",
+                 "position": 7, "change": None}
+        captured = []
+        self.panel.mode_var.set(MODE_DAY)
+        with patch.object(self.panel, "_queue_view", side_effect=lambda _seq, request: captured.append(request)):
+            self.panel.only_ranked_var.set(True)
+            self.panel.refresh()
+        request = captured[-1]
+        self.assertTrue(request["only_ranked"])
+        with patch.object(self.panel.store, "recommendation_rows", return_value=[dict(row) for row in rows]), \
+                patch.object(self.panel.store, "rank_badges", return_value={hot: [badge]}) as badges:
+            result = HongguoDailyPanel._load_view(self.panel.store, request)
+        self.assertEqual(sorted(badges.call_args.args[0]), sorted(row["series_id"] for row in rows))
+        self.assertEqual([row["series_id"] for row in result["rows"]], [hot])
+        self.assertIn("Đang lọc phim nằm BXH", result["head"])
+        request = dict(request, only_ranked=False)
+        with patch.object(self.panel.store, "recommendation_rows", return_value=[dict(row) for row in rows]), \
+                patch.object(self.panel.store, "rank_badges", return_value={hot: [badge]}):
+            result = HongguoDailyPanel._load_view(self.panel.store, request)
+        self.assertEqual(len(result["rows"]), 3)
+        self.assertIn("1 phim đang nằm BXH", result["head"])
 
     def test_changed_metrics_and_update_tags_do_not_replace_existing_rows(self):
         rows = self.rows()

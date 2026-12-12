@@ -631,7 +631,8 @@ class RecommendationUITests(unittest.TestCase):
                              (date(2026, 11, 8), date(2026, 11, 10)))
             self.assertNotIn("visible_after", reader.call_args.kwargs)
             self.assertFalse(reader.call_args.kwargs["refresh_rank_stats"])
-            self.assertEqual(reader.call_args.kwargs["ranks"], [])
+            # No board has been read yet, so ordinary scans include them for BXH flags.
+            self.assertEqual(reader.call_args.kwargs["ranks"], self.panel.boards)
             self.assertTrue(reader.call_args.kwargs["include_feeds"])
             self.assertIsNone(reader.call_args.kwargs["timeout"])
             self.assertIsNone(reader.call_args.kwargs["max_feed_pages"])
@@ -647,7 +648,8 @@ class RecommendationUITests(unittest.TestCase):
                              (date.today(), date.today()))
             self.panel.store.tracking_refresh_ids.assert_not_called()
             self.assertFalse(reader.call_args.kwargs["refresh_rank_stats"])
-            self.assertEqual(reader.call_args.kwargs["ranks"], [])
+            # No board has been read yet, so ordinary scans include them for BXH flags.
+            self.assertEqual(reader.call_args.kwargs["ranks"], self.panel.boards)
             self.assertTrue(reader.call_args.kwargs["include_feeds"])
             self.assertIsNone(reader.call_args.kwargs["timeout"])
             self.assertIsNone(reader.call_args.kwargs["max_feed_pages"])

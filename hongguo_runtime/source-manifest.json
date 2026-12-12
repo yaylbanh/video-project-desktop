@@ -2,8 +2,8 @@
   {
     "file": "app-source.js",
     "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/src/native/app-source.js",
-    "sha256": "6ccb19593788de536e5bf1c49353af0bf761fc23078a78cee13902f2e8fb58ff",
-    "bytes": 55978,
+    "sha256": "6632492ad20e0085407545d2ae520e23344632085db414e90ca6c9d2770256e4",
+    "bytes": 56471,
     "upstream_sha256": "965bb9e584f4e999c5193d6ea99a9090e77b60b0e92d9c9cbcc9f9bda738d7cd",
     "upstream_bytes": 53626,
     "local_modification": "2026-11-13: current GET first; only HTTP200 EMPTY without Retry-After permits one documented POST with the same accepted session and shared 12s deadline after cancellable 1s wait. No identity rotation; parser, quality, encryption, destination and frozen551 signer unchanged. Highest-resolution auto selection (2026-11-13): resolution descending before codec preference within the best tier; known dimensions determine auto quality and are returned for all supported codecs. Unknown-dimension hints and strict/fallback checks remain unchanged. Explicit 1080p batches (2026-11-13): allowLowerQuality cannot relax the exact known-dimension requirement; advertised fallback uses the same strict check. 2026-11-13: prefer1080 selects confirmed1080 first, otherwise highest confirmed native tier in the same model; actual dimension labels, no upscale; explicit1080p remains strict. 2026-11-16: replace legacy POST fallback with source-pinned Android v5 mobile player route after pure empty200 only; same identity, gap,12s budget and existing media parser. 2026-11-20: expose shared exact-model resolution for installed native SDK adapter; existing quality, encryption, fallback identity and destination validation unchanged.",
@@ -58,8 +58,8 @@
   {
     "file": "NOTICE",
     "url": "https://raw.githubusercontent.com/jackotom/hongguo-drama/main/NOTICE",
-    "sha256": "ca80ab60ddd0687b86bfcbdb3ed2c809d5d29d5eb79e66eb2e2cbf997078df0a",
-    "bytes": 24291,
+    "sha256": "de8f51e017f5f12460eb248bcfa487c71f553e0d489b0592f466bcecddf66e8f",
+    "bytes": 25354,
     "upstream_sha256": "36743af99eef6cea83ac6793fbaf2ce8f9eb5094eb3aa8a7e8ad570bec57f923",
     "upstream_bytes": 12027
   },
@@ -69,8 +69,12 @@
     "upstream_commit": "52f8045e0f65d3bfde4b035352ca7b32b8154f02",
     "upstream_sha256": "30c835706c0e254b9678dd83fe8119bbe19f0e536ab455e2eabdd09d1bf433b1",
     "local_modification": "JavaScript port retaining pinned Android v5 exact-query/gzip signing and exact-episode selection; no credentials, no independent retries.",
-    "sha256": "d5009b059c7bd3e2effbe4b3af7ff9ce3dcc536e1ed0769154bb8c149d5f0453",
-    "bytes": 16792
+    "sha256": "ba1600f939297145f9b7f5a086f0585a6a46e5c7abbbc659a4639d501aebfe21",
+    "bytes": 20216,
+    "current_upstream": {
+      "url": "https://raw.githubusercontent.com/N3urda/hongguoTV/b993185f39c53ea99147f11b066e4ef3a7387ce1/kotlin-tv/core/src/main/kotlin/com/hongguotv/core/Signer.kt",
+      "sha256": "abd732dfc840adfe7cec5be2a72817100197499bb68f2ad062d3559d5591464e"
+    }
   },
   {
     "file": "mobile-playback-v5.js",
@@ -3543,8 +3547,8 @@
   {
     "file": "worker.cjs",
     "url": "local-reviewed-sdk-integration",
-    "sha256": "cf64e106eb168d5c0d4e37d87f86fc60da98b9562c5d79861670ed5c68a56009",
-    "bytes": 15638
+    "sha256": "82251de53a390d87c9272cf9551fac58c49bf8d2ac70f501d4e675c43d0be729",
+    "bytes": 16576
   },
   {
     "file": "sdk_licenses/CPYTHON-3.12.10-embed.sigstore.json",
@@ -3557,5 +3561,59 @@
     "url": "local-reviewed-sdk-integration",
     "sha256": "cad121b97fb6d250c338c749fb19da517c46135612deba00a51e0cd1b1ae843e",
     "bytes": 1752
+  },
+  {
+    "file": "current-playback.cjs",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ae56b4ac9498190a444461750f2fbb8c8537c81ebbada435399c00ae1f8e118f",
+    "bytes": 12524
+  },
+  {
+    "file": "current-source/DeviceRegister.kt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "ceb337ab49be701f30890568e6579a73fa3707e958291ecd6b07f74c1fea8a36",
+    "bytes": 12539
+  },
+  {
+    "file": "current-source/LICENSE",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "bytes": 35149
+  },
+  {
+    "file": "current-source/MobilePlayback.kt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "4b93faa330c9c8bd50b8eab182dacae0322dabf9685b0dbab2adf9cdca5eba48",
+    "bytes": 11900
+  },
+  {
+    "file": "current-source/Signer.kt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "abd732dfc840adfe7cec5be2a72817100197499bb68f2ad062d3559d5591464e",
+    "bytes": 26546
+  },
+  {
+    "file": "current-source/SIGNING_V5.md",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "a7942067c792fde1f67394e41d71f91a163b23f0fe3b9f89a80664931d40aeab",
+    "bytes": 15048
+  },
+  {
+    "file": "current-source/source-origin.json",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "c6ec571c4b35e90eb43201b92dc35e87049dda5b8f8d7e070b9faef2779d3dfd",
+    "bytes": 1693
+  },
+  {
+    "file": "current-source/V5Constants.kt",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "8c35363fbd650f9243868d16ab0c2ca732d09dd99fc8e1b56b29b4264e4ef1ed",
+    "bytes": 2987
+  },
+  {
+    "file": "signing-v5-current-envelope.json",
+    "url": "local-reviewed-sdk-integration",
+    "sha256": "0656e9de01c24f55890f5ced39da7b2bbec9276b9d93ea84fc88f505035639b4",
+    "bytes": 2190
   }
 ]
